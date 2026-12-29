@@ -40,7 +40,7 @@ def get(url, start):
             if attempt == 59:
                 raise
             print("try again:", problem, flush=True)
-            time.sleep(min(600, 60 * (attempt + 1)) if "429" in str(problem) else 90)
+            time.sleep(min(600, 60 * (attempt + 1)) if "429" in str(problem) else 240)
 
 
 def mesonet(kind):
