@@ -28,7 +28,7 @@ Both parts must hold on the test period.
 The intervals resample whole dates 1,000 times with seed 20270107. Both limits come from the earlier follow-up check on 2022. They are judgments, and no published threshold supports them. If the model fails, the project publishes the Weather Service guidance and says so.
 
 ## The backup airport
-For each bad arrival in the test, the project looks at the backup airports within 300 nautical miles that also pass the 2,000 feet and 3 miles rule in their own forecast. It compares two choices.
+For each bad arrival in the test, the project looks at the backup airports within 350 nautical miles that also pass the 2,000 feet and 3 miles rule in their own forecast. It compares two choices.
 1. The nearest airport.
 2. The airport that the project puts first. It is the nearest one whose chance of bad weather is at most 5%, or the one with the lowest chance when none is.
 
