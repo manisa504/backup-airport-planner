@@ -48,21 +48,19 @@ def mesonet(kind):
     out.mkdir(parents=True, exist_ok=True)
     for a in pd.date_range(FIRST, END, freq="6MS", inclusive="left"):
         b = min(a + pd.DateOffset(months=6), pd.Timestamp(END))
-        for k in range(0, len(ALL), 11):
-            path = out / f"{a:%Y-%m}-{k // 11}.csv.gz"
-            if path.is_file():
-                continue
-            when = [("sts", f"{a:%Y-%m-%d}T00:00Z"), ("ets", f"{b:%Y-%m-%d}T00:00Z")]
-            if kind == "metar":
-                ask = [("station", s) for s in ALL[k:k + 11]] + when + [("tz", "Etc/UTC"), ("format", "onlycomma"), ("missing", "empty"), ("trace", "0.0001"), ("report_type", 3), ("report_type", 4)]
-                ask += [("data", v) for v in "tmpf dwpf drct sknt gust vsby alti p01i skyc1 skyc2 skyc3 skyc4 skyl1 skyl2 skyl3 skyl4 wxcodes".split()]
-                body = get(IEM + "asos.py?" + urllib.parse.urlencode(ask), b"station,valid")
-            else:
-                ask = [("station", "K" + s) for s in ALL[k:k + 11]] + when + [("fmt", "csv")]
-                body = get(IEM + "taf.py?" + urllib.parse.urlencode(ask), b"station,valid")
-            path.write_bytes(gzip.compress(body, mtime=0))
-            print(kind, path.name, len(body) // 1024, "KB", flush=True)
-            time.sleep(20)
+        path = out / f"{a:%Y-%m}.csv.gz"
+        if path.is_file():
+            continue
+        when = [("sts", f"{a:%Y-%m-%d}T00:00Z"), ("ets", f"{b:%Y-%m-%d}T00:00Z")]
+        if kind == "metar":
+            ask = [("station", s) for s in ALL] + when + [("tz", "Etc/UTC"), ("format", "onlycomma"), ("missing", "empty"), ("trace", "0.0001"), ("report_type", 3), ("report_type", 4)]
+            ask += [("data", v) for v in "tmpf dwpf drct sknt gust vsby alti p01i skyc1 skyc2 skyc3 skyc4 skyl1 skyl2 skyl3 skyl4 wxcodes".split()]
+            body = get(IEM + "asos.py?" + urllib.parse.urlencode(ask), b"station,valid")
+        else:
+            body = get(IEM + "taf.py?" + urllib.parse.urlencode([("station", "K" + s) for s in ALL] + when + [("fmt", "csv")]), b"station,valid")
+        path.write_bytes(gzip.compress(body, mtime=0))
+        print(kind, path.name, len(body) // 1024, "KB", flush=True)
+        time.sleep(60)
 
 
 def guidance(lines):

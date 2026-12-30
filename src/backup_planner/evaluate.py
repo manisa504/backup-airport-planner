@@ -9,7 +9,7 @@ from sklearn.metrics import roc_auc_score
 
 from .airports import DESTINATIONS
 from .backups import near, order
-from .cases import CEILING, VISIBILITY, Airport, load
+from .cases import CEILING, VISIBILITY, GUIDANCE, Airport, read_reports
 from .model import SEED, methods
 
 PERIODS = {"choices": ("2022-01-02", "2024-12-31", "2025-01-01", "2025-06-30"), "test": ("2022-01-02", "2025-06-30", "2025-07-01", "2026-09-30"), "october": ("2022-01-02", "2025-06-30", "2026-10-01", "2026-10-31")}
@@ -47,6 +47,12 @@ def compare(d, rounds=1000):
     a, b = interval([more(i) for i in draws]), interval([gain(i) for i in draws])
     out = {"more_found": float(more(every)), "more_found_interval": a, "auc_gain": float(gain(every)), "auc_gain_interval": b}
     return {**out, "passed": bool(out["more_found"] >= .05 and a[0] > 0 and out["auc_gain"] >= .02 and b[0] > 0)}
+
+
+def weather():
+    """The airports with their reports only. The outcome needs nothing else."""
+    r, none, empty = read_reports(), pd.DataFrame(columns=["issued", "product"]), pd.DataFrame(columns=["run", "valid", *GUIDANCE])
+    return {a: Airport(g, none, empty) for a, g in r.groupby("airport")}
 
 
 def backups(d, airports: dict[str, Airport]):
@@ -101,11 +107,12 @@ def main(stage):
     good = (home.ceiling_now.fillna(1e5) > 3000) & (home.visibility_now.fillna(10) > 5)
     parts |= {"winter": home[winter], "summer": home[~winter], "good weather now": home[good], "poor weather now": home[~good]}
     out["groups"] = {k: score(g) for k, g in parts.items()}
-    if stage != "choices":
-        out["backups"] = backups(test, load())
-        out["real_flights"] = flights(home)
-        test.to_parquet(f"data/work/scored-{stage}.parquet", index=False)
+    print(json.dumps(out["rule"]), flush=True)
     path = Path("reports/results.json" if stage != "choices" else "data/work/choices.json")
+    if stage != "choices":
+        test[["airport", "t", "lead", "date", "bad", *NAMES]].to_parquet(f"data/work/scored-{stage}.parquet", index=False)
+        out["real_flights"] = flights(home)
+        out["backups"] = backups(test, weather())
     saved = json.loads(path.read_text()) if path.exists() else {}
     path.write_text(json.dumps({**saved, stage: out}, indent=1) + "\n")
     print(json.dumps(out["rule"]), json.dumps(out.get("backups")), json.dumps(out.get("real_flights")))

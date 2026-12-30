@@ -5,13 +5,13 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .cases import FACTS, GUIDANCE, OPEN
+from .cases import FACTS, GUIDANCE, LAMP, OPEN
 
 SEED = 20270107
 
 
 def trees(**settings):
-    return HistGradientBoostingClassifier(**{"max_iter": 250, "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 200, "categorical_features": [0], "early_stopping": False, "random_state": SEED, **settings})
+    return HistGradientBoostingClassifier(**{"max_iter": 600, "learning_rate": 0.04, "max_leaf_nodes": 31, "min_samples_leaf": 300, "l2_regularization": 5, "categorical_features": [0], "early_stopping": False, "random_state": SEED, **settings})
 
 
 class Forecast:
@@ -34,12 +34,12 @@ class Trees:
         self.facts, self.m = facts, trees(**settings)
 
     def fit(self, d):
-        self.m.fit(d[self.facts].to_numpy(float), d.bad)
+        self.m.fit(d[self.facts].to_numpy(np.float32), d.bad)
         return self
 
     def chance(self, d):
-        return self.m.predict_proba(d[self.facts].to_numpy(float))[:, 1]
+        return self.m.predict_proba(d[self.facts].to_numpy(np.float32))[:, 1]
 
 
 def methods():
-    return {"forecast": Forecast(), "guidance": Trees(["airport_code", "lead"] + GUIDANCE), "model": Trees(FACTS)}
+    return {"forecast": Forecast(), "guidance": Trees(["airport_code", "lead"] + GUIDANCE + LAMP), "model": Trees(FACTS)}

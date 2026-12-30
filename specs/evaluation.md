@@ -39,3 +39,21 @@ The measure is the share of choices whose weather stayed above the limit, one ho
 2. Diversions of real flights among the flagged ones.
 3. The same measures by airport, by hours to arrival, for winter and summer, and for cases with good weather at the decision time.
 4. How well the chances match what happened.
+
+## What was fixed on the choice period, before the test
+All numbers here come from January to June 2025: 143,545 cases, 6,588 of them bad. They are not a result of the project. "Found" is the number of bad arrivals among the 5% of cases with the highest chance.
+
+| Version | AUC | Found |
+|---|---:|---:|
+| Weather Service guidance, first version | 0.8936 | 3,095 |
+| Weather Service guidance with the hourly values | 0.9025 | 3,109 |
+| Weather Service guidance with the hourly values and larger trees, **used in the test** | 0.9030 | 3,141 |
+| Model, first version | 0.9267 | 3,206 |
+| Model with the new facts | 0.9298 | 3,272 |
+| Model with the new facts and larger trees, **used in the test** | 0.9327 | 3,316 |
+
+1. The first model missed the first part of the pass rule on these dates. It found 3.6% more bad arrivals than the first guidance version.
+2. New facts were then added: the lowest cloud, fog and rain in the last report, the report one hour before, the same hours of the day before, the main forecast without its temporary groups, the hourly guidance, the guidance run before, and the reports, forecasts and guidance of the six nearest airports.
+3. The guidance method received its hourly values and the larger trees as well. This makes the pass rule harder for the model. The gain on these dates is 5.6%.
+4. One more setting, with a random share of the facts at each split, changed the count by 3 or less and was not used.
+5. The pass rule did not change.
