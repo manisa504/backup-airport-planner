@@ -1,0 +1,1283 @@
+{
+ "test": {
+  "periods": {
+   "train": [
+    "2022-01-02",
+    "2025-06-30"
+   ],
+   "test": [
+    "2025-07-01",
+    "2026-09-30"
+   ]
+  },
+  "limit": {
+   "ceiling": 2000,
+   "visibility": 3
+  },
+  "training_cases": 1935940,
+  "cases": 368951,
+  "bad": 16803,
+  "auc": {
+   "forecast": 0.840690890037266,
+   "guidance": 0.8848946503479069,
+   "model": 0.9228918351256893
+  },
+  "found": {
+   "2%": {
+    "flagged": 7379,
+    "forecast": 2591,
+    "guidance": 3963,
+    "model": 4321
+   },
+   "5%": {
+    "flagged": 18447,
+    "forecast": 5406,
+    "guidance": 7472,
+    "model": 7992
+   },
+   "10%": {
+    "flagged": 36895,
+    "forecast": 8313,
+    "guidance": 10684,
+    "model": 11379
+   }
+  },
+  "rule": {
+   "more_found": 0.06959314775160608,
+   "more_found_interval": [
+    0.05358724861316453,
+    0.0879267619812175
+   ],
+   "auc_gain": 0.037997184777782356,
+   "auc_gain_interval": [
+    0.034488388045705094,
+    0.04236329936844138
+   ],
+   "passed": true
+  },
+  "matches": [
+   [
+    0.00048145005535323493,
+    8.130962705984389e-05,
+    36896
+   ],
+   [
+    0.0010908574888288374,
+    0.00029814337986176987,
+    36895
+   ],
+   [
+    0.001945387513894514,
+    0.0007860143650901206,
+    36895
+   ],
+   [
+    0.0032946523672332663,
+    0.0018701721100420111,
+    36895
+   ],
+   [
+    0.005454692172011052,
+    0.0036861363328364277,
+    36895
+   ],
+   [
+    0.009196175179772061,
+    0.0075891042146632335,
+    36895
+   ],
+   [
+    0.01655760899645081,
+    0.01504268871120748,
+    36895
+   ],
+   [
+    0.03403789295554983,
+    0.03496408727469847,
+    36895
+   ],
+   [
+    0.08229583019431204,
+    0.08269413199620544,
+    36895
+   ],
+   [
+    0.3143761815381522,
+    0.30841577449518903,
+    36895
+   ]
+  ],
+  "groups": {
+   "airport ATL": {
+    "cases": 12063,
+    "bad": 598,
+    "auc": {
+     "forecast": 0.8576259431423542,
+     "guidance": 0.8761199929405621,
+     "model": 0.9223330566928283
+    },
+    "found": {
+     "2%": {
+      "flagged": 241,
+      "forecast": 87,
+      "guidance": 150,
+      "model": 154
+     },
+     "5%": {
+      "flagged": 603,
+      "forecast": 167,
+      "guidance": 284,
+      "model": 291
+     },
+     "10%": {
+      "flagged": 1206,
+      "forecast": 279,
+      "guidance": 392,
+      "model": 398
+     }
+    }
+   },
+   "airport AUS": {
+    "cases": 11525,
+    "bad": 722,
+    "auc": {
+     "forecast": 0.6908412380576545,
+     "guidance": 0.7895590713875262,
+     "model": 0.9069966970803996
+    },
+    "found": {
+     "2%": {
+      "flagged": 230,
+      "forecast": 70,
+      "guidance": 144,
+      "model": 147
+     },
+     "5%": {
+      "flagged": 576,
+      "forecast": 149,
+      "guidance": 284,
+      "model": 284
+     },
+     "10%": {
+      "flagged": 1152,
+      "forecast": 228,
+      "guidance": 380,
+      "model": 420
+     }
+    }
+   },
+   "airport BNA": {
+    "cases": 12863,
+    "bad": 602,
+    "auc": {
+     "forecast": 0.8689899042449102,
+     "guidance": 0.8738481764696479,
+     "model": 0.9290301664164337
+    },
+    "found": {
+     "2%": {
+      "flagged": 257,
+      "forecast": 93,
+      "guidance": 138,
+      "model": 162
+     },
+     "5%": {
+      "flagged": 643,
+      "forecast": 212,
+      "guidance": 269,
+      "model": 295
+     },
+     "10%": {
+      "flagged": 1286,
+      "forecast": 314,
+      "guidance": 393,
+      "model": 428
+     }
+    }
+   },
+   "airport BOS": {
+    "cases": 11724,
+    "bad": 447,
+    "auc": {
+     "forecast": 0.8734636177176764,
+     "guidance": 0.9026783147738492,
+     "model": 0.930446223123663
+    },
+    "found": {
+     "2%": {
+      "flagged": 234,
+      "forecast": 79,
+      "guidance": 105,
+      "model": 126
+     },
+     "5%": {
+      "flagged": 586,
+      "forecast": 171,
+      "guidance": 230,
+      "model": 235
+     },
+     "10%": {
+      "flagged": 1172,
+      "forecast": 257,
+      "guidance": 333,
+      "model": 337
+     }
+    }
+   },
+   "airport BWI": {
+    "cases": 12555,
+    "bad": 560,
+    "auc": {
+     "forecast": 0.8583310754481035,
+     "guidance": 0.8776221491097481,
+     "model": 0.9355348954921695
+    },
+    "found": {
+     "2%": {
+      "flagged": 251,
+      "forecast": 96,
+      "guidance": 143,
+      "model": 137
+     },
+     "5%": {
+      "flagged": 627,
+      "forecast": 188,
+      "guidance": 255,
+      "model": 258
+     },
+     "10%": {
+      "flagged": 1255,
+      "forecast": 307,
+      "guidance": 375,
+      "model": 406
+     }
+    }
+   },
+   "airport CLT": {
+    "cases": 12161,
+    "bad": 470,
+    "auc": {
+     "forecast": 0.8474852450603029,
+     "guidance": 0.8691778727772043,
+     "model": 0.9273734842404687
+    },
+    "found": {
+     "2%": {
+      "flagged": 243,
+      "forecast": 77,
+      "guidance": 140,
+      "model": 140
+     },
+     "5%": {
+      "flagged": 608,
+      "forecast": 157,
+      "guidance": 223,
+      "model": 251
+     },
+     "10%": {
+      "flagged": 1216,
+      "forecast": 245,
+      "guidance": 298,
+      "model": 332
+     }
+    }
+   },
+   "airport DAL": {
+    "cases": 13061,
+    "bad": 518,
+    "auc": {
+     "forecast": 0.8663920438017544,
+     "guidance": 0.9099012139552679,
+     "model": 0.9445976881996974
+    },
+    "found": {
+     "2%": {
+      "flagged": 261,
+      "forecast": 89,
+      "guidance": 136,
+      "model": 152
+     },
+     "5%": {
+      "flagged": 653,
+      "forecast": 213,
+      "guidance": 275,
+      "model": 291
+     },
+     "10%": {
+      "flagged": 1306,
+      "forecast": 304,
+      "guidance": 378,
+      "model": 411
+     }
+    }
+   },
+   "airport DCA": {
+    "cases": 12654,
+    "bad": 534,
+    "auc": {
+     "forecast": 0.8655395174348895,
+     "guidance": 0.8924756028973684,
+     "model": 0.9400628546000668
+    },
+    "found": {
+     "2%": {
+      "flagged": 253,
+      "forecast": 93,
+      "guidance": 138,
+      "model": 157
+     },
+     "5%": {
+      "flagged": 632,
+      "forecast": 188,
+      "guidance": 277,
+      "model": 294
+     },
+     "10%": {
+      "flagged": 1265,
+      "forecast": 300,
+      "guidance": 380,
+      "model": 400
+     }
+    }
+   },
+   "airport DEN": {
+    "cases": 13673,
+    "bad": 237,
+    "auc": {
+     "forecast": 0.8563207291199536,
+     "guidance": 0.8820872007064591,
+     "model": 0.91952189658616
+    },
+    "found": {
+     "2%": {
+      "flagged": 273,
+      "forecast": 55,
+      "guidance": 86,
+      "model": 92
+     },
+     "5%": {
+      "flagged": 683,
+      "forecast": 110,
+      "guidance": 126,
+      "model": 144
+     },
+     "10%": {
+      "flagged": 1367,
+      "forecast": 153,
+      "guidance": 151,
+      "model": 188
+     }
+    }
+   },
+   "airport DFW": {
+    "cases": 13028,
+    "bad": 489,
+    "auc": {
+     "forecast": 0.8913732712220083,
+     "guidance": 0.9109119016969714,
+     "model": 0.9528248143909612
+    },
+    "found": {
+     "2%": {
+      "flagged": 260,
+      "forecast": 89,
+      "guidance": 142,
+      "model": 152
+     },
+     "5%": {
+      "flagged": 651,
+      "forecast": 198,
+      "guidance": 259,
+      "model": 284
+     },
+     "10%": {
+      "flagged": 1302,
+      "forecast": 303,
+      "guidance": 355,
+      "model": 376
+     }
+    }
+   },
+   "airport DTW": {
+    "cases": 12440,
+    "bad": 880,
+    "auc": {
+     "forecast": 0.8383383139351998,
+     "guidance": 0.8789676391947153,
+     "model": 0.9143789320541049
+    },
+    "found": {
+     "2%": {
+      "flagged": 248,
+      "forecast": 115,
+      "guidance": 158,
+      "model": 163
+     },
+     "5%": {
+      "flagged": 622,
+      "forecast": 242,
+      "guidance": 318,
+      "model": 341
+     },
+     "10%": {
+      "flagged": 1244,
+      "forecast": 406,
+      "guidance": 515,
+      "model": 550
+     }
+    }
+   },
+   "airport EWR": {
+    "cases": 12406,
+    "bad": 483,
+    "auc": {
+     "forecast": 0.8814986744655015,
+     "guidance": 0.8979862850113627,
+     "model": 0.9410605560976237
+    },
+    "found": {
+     "2%": {
+      "flagged": 248,
+      "forecast": 76,
+      "guidance": 132,
+      "model": 134
+     },
+     "5%": {
+      "flagged": 620,
+      "forecast": 178,
+      "guidance": 241,
+      "model": 246
+     },
+     "10%": {
+      "flagged": 1240,
+      "forecast": 281,
+      "guidance": 332,
+      "model": 352
+     }
+    }
+   },
+   "airport FLL": {
+    "cases": 14185,
+    "bad": 569,
+    "auc": {
+     "forecast": 0.7591958648875818,
+     "guidance": 0.7734813689673474,
+     "model": 0.8284446190669923
+    },
+    "found": {
+     "2%": {
+      "flagged": 283,
+      "forecast": 62,
+      "guidance": 106,
+      "model": 117
+     },
+     "5%": {
+      "flagged": 709,
+      "forecast": 126,
+      "guidance": 194,
+      "model": 197
+     },
+     "10%": {
+      "flagged": 1418,
+      "forecast": 211,
+      "guidance": 274,
+      "model": 279
+     }
+    }
+   },
+   "airport IAH": {
+    "cases": 12305,
+    "bad": 628,
+    "auc": {
+     "forecast": 0.8113812115820255,
+     "guidance": 0.8726427611794977,
+     "model": 0.9097601360178348
+    },
+    "found": {
+     "2%": {
+      "flagged": 246,
+      "forecast": 94,
+      "guidance": 141,
+      "model": 160
+     },
+     "5%": {
+      "flagged": 615,
+      "forecast": 195,
+      "guidance": 277,
+      "model": 289
+     },
+     "10%": {
+      "flagged": 1230,
+      "forecast": 289,
+      "guidance": 403,
+      "model": 419
+     }
+    }
+   },
+   "airport JFK": {
+    "cases": 12246,
+    "bad": 428,
+    "auc": {
+     "forecast": 0.8903283720540345,
+     "guidance": 0.9122239281754586,
+     "model": 0.9441749319507862
+    },
+    "found": {
+     "2%": {
+      "flagged": 244,
+      "forecast": 75,
+      "guidance": 125,
+      "model": 130
+     },
+     "5%": {
+      "flagged": 612,
+      "forecast": 161,
+      "guidance": 240,
+      "model": 237
+     },
+     "10%": {
+      "flagged": 1224,
+      "forecast": 258,
+      "guidance": 325,
+      "model": 330
+     }
+    }
+   },
+   "airport LAS": {
+    "cases": 14253,
+    "bad": 35,
+    "auc": {
+     "forecast": 0.9198701846753612,
+     "guidance": 0.9394409501034906,
+     "model": 0.9828969314550972
+    },
+    "found": {
+     "2%": {
+      "flagged": 285,
+      "forecast": 30,
+      "guidance": 30,
+      "model": 30
+     },
+     "5%": {
+      "flagged": 712,
+      "forecast": 31,
+      "guidance": 31,
+      "model": 33
+     },
+     "10%": {
+      "flagged": 1425,
+      "forecast": 31,
+      "guidance": 32,
+      "model": 34
+     }
+    }
+   },
+   "airport LAX": {
+    "cases": 5729,
+    "bad": 440,
+    "auc": {
+     "forecast": 0.7613993021536981,
+     "guidance": 0.8331552192371818,
+     "model": 0.8680851338111691
+    },
+    "found": {
+     "2%": {
+      "flagged": 114,
+      "forecast": 47,
+      "guidance": 42,
+      "model": 65
+     },
+     "5%": {
+      "flagged": 286,
+      "forecast": 85,
+      "guidance": 96,
+      "model": 136
+     },
+     "10%": {
+      "flagged": 572,
+      "forecast": 133,
+      "guidance": 172,
+      "model": 207
+     }
+    }
+   },
+   "airport LGA": {
+    "cases": 12387,
+    "bad": 403,
+    "auc": {
+     "forecast": 0.8668414792924892,
+     "guidance": 0.9062862352450083,
+     "model": 0.935631089591747
+    },
+    "found": {
+     "2%": {
+      "flagged": 247,
+      "forecast": 71,
+      "guidance": 110,
+      "model": 114
+     },
+     "5%": {
+      "flagged": 619,
+      "forecast": 147,
+      "guidance": 214,
+      "model": 225
+     },
+     "10%": {
+      "flagged": 1238,
+      "forecast": 231,
+      "guidance": 298,
+      "model": 306
+     }
+    }
+   },
+   "airport MCO": {
+    "cases": 13843,
+    "bad": 649,
+    "auc": {
+     "forecast": 0.7967657825509237,
+     "guidance": 0.8296486613306276,
+     "model": 0.8693518298577608
+    },
+    "found": {
+     "2%": {
+      "flagged": 276,
+      "forecast": 98,
+      "guidance": 143,
+      "model": 156
+     },
+     "5%": {
+      "flagged": 692,
+      "forecast": 190,
+      "guidance": 244,
+      "model": 256
+     },
+     "10%": {
+      "flagged": 1384,
+      "forecast": 285,
+      "guidance": 325,
+      "model": 356
+     }
+    }
+   },
+   "airport MDW": {
+    "cases": 12214,
+    "bad": 587,
+    "auc": {
+     "forecast": 0.8636703560663082,
+     "guidance": 0.8911980705193472,
+     "model": 0.9149521124317203
+    },
+    "found": {
+     "2%": {
+      "flagged": 244,
+      "forecast": 95,
+      "guidance": 129,
+      "model": 133
+     },
+     "5%": {
+      "flagged": 610,
+      "forecast": 186,
+      "guidance": 246,
+      "model": 267
+     },
+     "10%": {
+      "flagged": 1221,
+      "forecast": 306,
+      "guidance": 378,
+      "model": 386
+     }
+    }
+   },
+   "airport MIA": {
+    "cases": 14195,
+    "bad": 580,
+    "auc": {
+     "forecast": 0.7811318652095178,
+     "guidance": 0.7861852419365053,
+     "model": 0.865328681601175
+    },
+    "found": {
+     "2%": {
+      "flagged": 283,
+      "forecast": 92,
+      "guidance": 109,
+      "model": 121
+     },
+     "5%": {
+      "flagged": 709,
+      "forecast": 166,
+      "guidance": 193,
+      "model": 218
+     },
+     "10%": {
+      "flagged": 1419,
+      "forecast": 246,
+      "guidance": 265,
+      "model": 328
+     }
+    }
+   },
+   "airport MSP": {
+    "cases": 12447,
+    "bad": 648,
+    "auc": {
+     "forecast": 0.8497553935832604,
+     "guidance": 0.8739851227191255,
+     "model": 0.9242413303491925
+    },
+    "found": {
+     "2%": {
+      "flagged": 248,
+      "forecast": 87,
+      "guidance": 136,
+      "model": 156
+     },
+     "5%": {
+      "flagged": 622,
+      "forecast": 193,
+      "guidance": 265,
+      "model": 325
+     },
+     "10%": {
+      "flagged": 1244,
+      "forecast": 310,
+      "guidance": 419,
+      "model": 451
+     }
+    }
+   },
+   "airport ORD": {
+    "cases": 12215,
+    "bad": 657,
+    "auc": {
+     "forecast": 0.8411665024495608,
+     "guidance": 0.88449130755533,
+     "model": 0.9069049671526282
+    },
+    "found": {
+     "2%": {
+      "flagged": 244,
+      "forecast": 97,
+      "guidance": 151,
+      "model": 153
+     },
+     "5%": {
+      "flagged": 610,
+      "forecast": 210,
+      "guidance": 293,
+      "model": 296
+     },
+     "10%": {
+      "flagged": 1221,
+      "forecast": 307,
+      "guidance": 406,
+      "model": 414
+     }
+    }
+   },
+   "airport PHL": {
+    "cases": 12277,
+    "bad": 502,
+    "auc": {
+     "forecast": 0.8616230618925571,
+     "guidance": 0.8918115224875446,
+     "model": 0.9489694724287563
+    },
+    "found": {
+     "2%": {
+      "flagged": 245,
+      "forecast": 90,
+      "guidance": 139,
+      "model": 155
+     },
+     "5%": {
+      "flagged": 613,
+      "forecast": 201,
+      "guidance": 264,
+      "model": 277
+     },
+     "10%": {
+      "flagged": 1227,
+      "forecast": 301,
+      "guidance": 363,
+      "model": 385
+     }
+    }
+   },
+   "airport PHX": {
+    "cases": 14332,
+    "bad": 85,
+    "auc": {
+     "forecast": 0.708374931358098,
+     "guidance": 0.7716270504832803,
+     "model": 0.9474952415162738
+    },
+    "found": {
+     "2%": {
+      "flagged": 286,
+      "forecast": 26,
+      "guidance": 27,
+      "model": 48
+     },
+     "5%": {
+      "flagged": 716,
+      "forecast": 33,
+      "guidance": 32,
+      "model": 62
+     },
+     "10%": {
+      "flagged": 1433,
+      "forecast": 36,
+      "guidance": 51,
+      "model": 70
+     }
+    }
+   },
+   "airport SAN": {
+    "cases": 5493,
+    "bad": 511,
+    "auc": {
+     "forecast": 0.7431799487941324,
+     "guidance": 0.8157117089231606,
+     "model": 0.856388281570994
+    },
+    "found": {
+     "2%": {
+      "flagged": 109,
+      "forecast": 36,
+      "guidance": 58,
+      "model": 63
+     },
+     "5%": {
+      "flagged": 274,
+      "forecast": 80,
+      "guidance": 120,
+      "model": 126
+     },
+     "10%": {
+      "flagged": 549,
+      "forecast": 144,
+      "guidance": 202,
+      "model": 215
+     }
+    }
+   },
+   "airport SEA": {
+    "cases": 12080,
+    "bad": 1449,
+    "auc": {
+     "forecast": 0.8137680737460709,
+     "guidance": 0.8374300739941831,
+     "model": 0.8844503934253761
+    },
+    "found": {
+     "2%": {
+      "flagged": 241,
+      "forecast": 110,
+      "guidance": 161,
+      "model": 171
+     },
+     "5%": {
+      "flagged": 604,
+      "forecast": 255,
+      "guidance": 369,
+      "model": 386
+     },
+     "10%": {
+      "flagged": 1208,
+      "forecast": 506,
+      "guidance": 620,
+      "model": 642
+     }
+    }
+   },
+   "airport SFO": {
+    "cases": 10997,
+    "bad": 1221,
+    "auc": {
+     "forecast": 0.6901848331369608,
+     "guidance": 0.778873213713639,
+     "model": 0.8492073385690407
+    },
+    "found": {
+     "2%": {
+      "flagged": 219,
+      "forecast": 73,
+      "guidance": 119,
+      "model": 143
+     },
+     "5%": {
+      "flagged": 549,
+      "forecast": 165,
+      "guidance": 248,
+      "model": 312
+     },
+     "10%": {
+      "flagged": 1099,
+      "forecast": 252,
+      "guidance": 427,
+      "model": 520
+     }
+    }
+   },
+   "airport SLC": {
+    "cases": 14084,
+    "bad": 206,
+    "auc": {
+     "forecast": 0.9341975565153761,
+     "guidance": 0.9240667984670856,
+     "model": 0.9633312905667558
+    },
+    "found": {
+     "2%": {
+      "flagged": 281,
+      "forecast": 93,
+      "guidance": 111,
+      "model": 115
+     },
+     "5%": {
+      "flagged": 704,
+      "forecast": 137,
+      "guidance": 150,
+      "model": 153
+     },
+     "10%": {
+      "flagged": 1408,
+      "forecast": 169,
+      "guidance": 171,
+      "model": 175
+     }
+    }
+   },
+   "airport TPA": {
+    "cases": 13516,
+    "bad": 665,
+    "auc": {
+     "forecast": 0.7854237375400996,
+     "guidance": 0.8140010168601021,
+     "model": 0.8644825042140016
+    },
+    "found": {
+     "2%": {
+      "flagged": 270,
+      "forecast": 74,
+      "guidance": 124,
+      "model": 127
+     },
+     "5%": {
+      "flagged": 675,
+      "forecast": 172,
+      "guidance": 220,
+      "model": 227
+     },
+     "10%": {
+      "flagged": 1351,
+      "forecast": 259,
+      "guidance": 317,
+      "model": 338
+     }
+    }
+   },
+   "hours 2": {
+    "cases": 92305,
+    "bad": 3926,
+    "auc": {
+     "forecast": 0.8630157840851416,
+     "guidance": 0.8917049349765604,
+     "model": 0.9322985966918041
+    },
+    "found": {
+     "2%": {
+      "flagged": 1846,
+      "forecast": 761,
+      "guidance": 1005,
+      "model": 1141
+     },
+     "5%": {
+      "flagged": 4615,
+      "forecast": 1466,
+      "guidance": 1859,
+      "model": 2061
+     },
+     "10%": {
+      "flagged": 9230,
+      "forecast": 2131,
+      "guidance": 2588,
+      "model": 2813
+     }
+    }
+   },
+   "hours 4": {
+    "cases": 92359,
+    "bad": 4213,
+    "auc": {
+     "forecast": 0.8505214621132022,
+     "guidance": 0.886362784088839,
+     "model": 0.9260734605726557
+    },
+    "found": {
+     "2%": {
+      "flagged": 1847,
+      "forecast": 699,
+      "guidance": 983,
+      "model": 1074
+     },
+     "5%": {
+      "flagged": 4617,
+      "forecast": 1441,
+      "guidance": 1871,
+      "model": 2025
+     },
+     "10%": {
+      "flagged": 9235,
+      "forecast": 2141,
+      "guidance": 2694,
+      "model": 2874
+     }
+    }
+   },
+   "hours 6": {
+    "cases": 92134,
+    "bad": 4233,
+    "auc": {
+     "forecast": 0.8328947170779419,
+     "guidance": 0.8827804900662292,
+     "model": 0.9199322940603994
+    },
+    "found": {
+     "2%": {
+      "flagged": 1842,
+      "forecast": 595,
+      "guidance": 979,
+      "model": 1060
+     },
+     "5%": {
+      "flagged": 4606,
+      "forecast": 1289,
+      "guidance": 1846,
+      "model": 1959
+     },
+     "10%": {
+      "flagged": 9213,
+      "forecast": 2027,
+      "guidance": 2663,
+      "model": 2822
+     }
+    }
+   },
+   "hours 8": {
+    "cases": 92153,
+    "bad": 4431,
+    "auc": {
+     "forecast": 0.8174658865056719,
+     "guidance": 0.8782860002468457,
+     "model": 0.9132068886645252
+    },
+    "found": {
+     "2%": {
+      "flagged": 1843,
+      "forecast": 543,
+      "guidance": 987,
+      "model": 1043
+     },
+     "5%": {
+      "flagged": 4607,
+      "forecast": 1204,
+      "guidance": 1883,
+      "model": 1954
+     },
+     "10%": {
+      "flagged": 9215,
+      "forecast": 1983,
+      "guidance": 2707,
+      "model": 2853
+     }
+    }
+   },
+   "winter": {
+    "cases": 147436,
+    "bad": 7311,
+    "auc": {
+     "forecast": 0.8624889383135967,
+     "guidance": 0.9019725963748246,
+     "model": 0.933073633988646
+    },
+    "found": {
+     "2%": {
+      "flagged": 2948,
+      "forecast": 1138,
+      "guidance": 1690,
+      "model": 1854
+     },
+     "5%": {
+      "flagged": 7371,
+      "forecast": 2499,
+      "guidance": 3302,
+      "model": 3527
+     },
+     "10%": {
+      "flagged": 14743,
+      "forecast": 3939,
+      "guidance": 4737,
+      "model": 5120
+     }
+    }
+   },
+   "summer": {
+    "cases": 221515,
+    "bad": 9492,
+    "auc": {
+     "forecast": 0.8230501400313417,
+     "guidance": 0.8721417034960223,
+     "model": 0.9147116076003801
+    },
+    "found": {
+     "2%": {
+      "flagged": 4430,
+      "forecast": 1401,
+      "guidance": 2210,
+      "model": 2415
+     },
+     "5%": {
+      "flagged": 11075,
+      "forecast": 2798,
+      "guidance": 4133,
+      "model": 4447
+     },
+     "10%": {
+      "flagged": 22151,
+      "forecast": 4344,
+      "guidance": 5915,
+      "model": 6253
+     }
+    }
+   },
+   "good weather now": {
+    "cases": 340913,
+    "bad": 11451,
+    "auc": {
+     "forecast": 0.8227773772770921,
+     "guidance": 0.8740135754308384,
+     "model": 0.9191176759157512
+    },
+    "found": {
+     "2%": {
+      "flagged": 6818,
+      "forecast": 1804,
+      "guidance": 2990,
+      "model": 3161
+     },
+     "5%": {
+      "flagged": 17045,
+      "forecast": 3633,
+      "guidance": 5359,
+      "model": 5705
+     },
+     "10%": {
+      "flagged": 34091,
+      "forecast": 5407,
+      "guidance": 7254,
+      "model": 7854
+     }
+    }
+   },
+   "poor weather now": {
+    "cases": 28038,
+    "bad": 5352,
+    "auc": {
+     "forecast": 0.6990494012163457,
+     "guidance": 0.7983571195934568,
+     "model": 0.8442675328890539
+    },
+    "found": {
+     "2%": {
+      "flagged": 560,
+      "forecast": 253,
+      "guidance": 414,
+      "model": 448
+     },
+     "5%": {
+      "flagged": 1401,
+      "forecast": 582,
+      "guidance": 947,
+      "model": 1022
+     },
+     "10%": {
+      "flagged": 2803,
+      "forecast": 1124,
+      "guidance": 1702,
+      "model": 1873
+     }
+    }
+   }
+  },
+  "real_flights": {
+   "flights": 4720595,
+   "bad_weather": 191549,
+   "diverted": 14999,
+   "diverted_per_1000_bad": 21.12253261567536,
+   "diverted_per_1000_good": 2.4183900980471384,
+   "2%": {
+    "flagged": 94411,
+    "bad_weather": {
+     "forecast": 32215,
+     "guidance": 48948,
+     "model": 53239
+    },
+    "diverted": {
+     "forecast": 583,
+     "guidance": 594,
+     "model": 591
+    }
+   },
+   "5%": {
+    "flagged": 236029,
+    "bad_weather": {
+     "forecast": 66798,
+     "guidance": 89603,
+     "model": 95991
+    },
+    "diverted": {
+     "forecast": 1256,
+     "guidance": 1288,
+     "model": 1434
+    },
+    "more_diverted_interval": [
+     -38.0,
+     312.0499999999997
+    ]
+   },
+   "10%": {
+    "flagged": 472059,
+    "bad_weather": {
+     "forecast": 100423,
+     "guidance": 125097,
+     "model": 132871
+    },
+    "diverted": {
+     "forecast": 2872,
+     "guidance": 2638,
+     "model": 3495
+    }
+   }
+  },
+  "backups": {
+   "bad_arrivals": 16646,
+   "without_any_option": 157,
+   "nearest_good": 0.6687492490688454,
+   "ours_good": 0.9086266971044095,
+   "difference_interval": [
+    0.2246141440828967,
+    0.25505139377851754
+   ],
+   "nearest_miles": 80.50284152348912,
+   "our_miles": 158.90337017902198,
+   "same_airport": 0.3724618526973447,
+   "with_a_choice": {
+    "arrivals": 16186,
+    "nearest_good": 0.667490423823057,
+    "ours_good": 0.914185098233041
+   }
+  }
+ }
+}
