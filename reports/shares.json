@@ -1,0 +1,87 @@
+{
+ "flights": 4720595,
+ "bad": 191549,
+ "diverted": 14999,
+ "shares": [
+  {
+   "share": 1,
+   "cutoff": 0.5484,
+   "flights": 47205,
+   "right": 0.6453,
+   "found": 0.159,
+   "diverted": 305
+  },
+  {
+   "share": 2,
+   "cutoff": 0.4219,
+   "flights": 94411,
+   "right": 0.5639,
+   "found": 0.2779,
+   "diverted": 591
+  },
+  {
+   "share": 3,
+   "cutoff": 0.3379,
+   "flights": 141617,
+   "right": 0.4936,
+   "found": 0.365,
+   "diverted": 875
+  },
+  {
+   "share": 4,
+   "cutoff": 0.2776,
+   "flights": 188823,
+   "right": 0.4445,
+   "found": 0.4382,
+   "diverted": 1182
+  },
+  {
+   "share": 5,
+   "cutoff": 0.2322,
+   "flights": 236029,
+   "right": 0.4067,
+   "found": 0.5011,
+   "diverted": 1434
+  },
+  {
+   "share": 6,
+   "cutoff": 0.1974,
+   "flights": 283235,
+   "right": 0.375,
+   "found": 0.5544,
+   "diverted": 1783
+  },
+  {
+   "share": 7,
+   "cutoff": 0.1702,
+   "flights": 330441,
+   "right": 0.3457,
+   "found": 0.5964,
+   "diverted": 2246
+  },
+  {
+   "share": 8,
+   "cutoff": 0.1484,
+   "flights": 377647,
+   "right": 0.3209,
+   "found": 0.6326,
+   "diverted": 2657
+  },
+  {
+   "share": 9,
+   "cutoff": 0.1313,
+   "flights": 424853,
+   "right": 0.3,
+   "found": 0.6655,
+   "diverted": 3111
+  },
+  {
+   "share": 10,
+   "cutoff": 0.1174,
+   "flights": 472059,
+   "right": 0.2815,
+   "found": 0.6937,
+   "diverted": 3495
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Airport Planner</title>
+<meta name="description" content="Shows which flights may need fuel for a backup airport even though the forecast is good enough for the rule.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 25L25 9' stroke='%23566272' stroke-width='3' stroke-dasharray='4 3'/><rect x='2' y='21' width='8' height='8' rx='1' fill='%23257de0'/><circle cx='25' cy='8' r='5' fill='%23f47230'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/">Backup Airport Planner</a>
+  <nav aria-label="Main">
+    <a href="#/">Replay</a>
+    <a href="#/record">Test results</a>
+    <a href="#/method">How it works</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><p class="muted">Loading the replay days.</p></main>
+<footer>
+  <p>This page replays past days. It shows no live flights, and it must not be used to plan one.</p>
+  <p>Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet and the National Weather Service. This is a research demo. No airline or airport endorses it.</p>
+</footer>
+<noscript><p class="notice">This page needs JavaScript to replay a day.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

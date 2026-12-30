@@ -60,3 +60,5 @@ All numbers here come from January to June 2025: 143,545 cases, 6,588 of them ba
 
 ## Added after the test was read
 The plan compared the first backup airport with the nearest one only. That is an easy method to beat. The same choice made with the chances of the Weather Service guidance was added after the test was read, and it is reported next to it.
+
+The Weather Service moved its guidance to version 2.7 on September 16, 2025, inside the test period. This check was also added after the test. The model found 6.1% more bad arrivals than the guidance before that date and 7.4% more from that date on.
