@@ -61,3 +61,10 @@ The monthly free amounts of Google cover all of this if the account has not used
 
 ## End of the test
 `live/delete.sh` removes everything on the list above, and a listing afterwards must show that nothing is left. The results are copied to `reports/live.json` first. The three days need about 3.5 days of cloud time, and the computer can be off during them. The Google sign-in may have expired by then, and the owner may have to sign in again before the deletion.
+
+## Fixed before the first live decision that counts
+1. The collection started on December 30, 2026 at 02:00 UTC. The 24 decisions that count run from December 30 at 15:00 UTC to January 2, 2027 at 12:00 UTC. The schedule also runs before and after them. The later runs only add outcomes.
+2. The live reader was compared with the archive on two days of reports from all 56 airports and on 51 forecasts. The first comparison showed two habits of the archive, whole degrees and no speed for a wind of variable direction. The reader now copies both.
+3. A decision needs a readable forecast file from the last 65 minutes. Without one, a newer forecast could exist and the system would not know it.
+4. With one damaged forecast file, later decisions still answer. Their chances can differ a little from the clean replay, because the forecast before the newest one is then an older one.
+5. The role that starts BigQuery work belongs to the whole project. It gives no access to other data.

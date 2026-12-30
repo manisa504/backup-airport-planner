@@ -31,11 +31,11 @@ def get(url):
 
 
 def miles(text):
-    """"1 1/2SM" is 1.5, "M1/4SM" is 0.25 and "P6SM" is 6.01, as in the archive."""
+    """"1 1/2SM" is 1.5, "M1/4SM" is 0.25, "1/8SM" is 0.12 and "P6SM" is 6.01, as in the archive."""
     if text.startswith("P"):
         return float(text[1:-2]) + 0.01
     parts = text.lstrip("M")[:-2].split()
-    return sum(float(a) / float(b) for a, b in ((*p.split("/"), 1)[:2] for p in parts))
+    return round(sum(float(a) / float(b) for a, b in ((*p.split("/"), 1)[:2] for p in parts)), 2)
 
 
 def report(raw, station, seen):
@@ -51,9 +51,9 @@ def report(raw, station, seen):
     celsius = lambda t: -float(t[1:]) if t.startswith("M") else float(t)
     if m := re.search(r"\bT([01])(\d{3})([01])(\d{3})\b", remarks):
         temperature, dew = (int(b) / 10 * (-1 if a == "1" else 1) for a, b in ((m[1], m[2]), (m[3], m[4])))
-        out |= {"tmpf": round(temperature * 1.8 + 32, 2), "dwpf": round(dew * 1.8 + 32, 2)}
+        out |= {"tmpf": round(temperature * 1.8 + 32), "dwpf": round(dew * 1.8 + 32)}  # as the archive does, whole degrees only when the report has this group
     elif m := re.search(r"\s(M?\d{2})/(M?\d{2})(?=\s|$)", body):
-        out |= {"tmpf": celsius(m[1]) * 1.8 + 32, "dwpf": celsius(m[2]) * 1.8 + 32}
+        out |= {"tmpf": round(celsius(m[1]) * 1.8 + 32, 2), "dwpf": round(celsius(m[2]) * 1.8 + 32, 2)}
     if m := re.search(r"\bP(\d{4})\b", remarks):
         out["p01i"] = int(m[1]) / 100 or 0.0001
     layers, words = [], body.split()
@@ -78,8 +78,8 @@ def forecasts(body):
         for i, p in enumerate(x["fcsts"]):
             part = p["fcstChange"] in ("TEMPO", "PROB") or bool(p["probability"])
             clouds = [("VV" if c["cover"] == "OVX" else c["cover"], c["base"] if c["base"] is not None else p["vertVis"]) for c in p["clouds"] or []]
-            see = p["visib"]
-            rows.append((x["icaoId"], issued, issued if i == 0 else text(p["timeFrom"]), text(p["timeTo"]) if part else None, part, p["wspd"], None if see in (None, "") else 6.01 if str(see).endswith("+") else float(see),
+            see = p["visib"]  # the archive has no speed for a wind of variable direction, and the model learned from it
+            rows.append((x["icaoId"], issued, issued if i == 0 else text(p["timeFrom"]), text(p["timeTo"]) if part else None, part, None if p["wdir"] == "VRB" else p["wspd"], None if see in (None, "") else 6.01 if str(see).endswith("+") else float(see),
                          str([c for c, _ in clouds]), str([h for _, h in clouds]), "Temporary" if part else "Forecast", "TAF AMD" in x["rawTAF"], f"{x['icaoId']}-{issued}"))
     return pd.DataFrame(rows, columns=FORECAST_COLUMNS)
 
