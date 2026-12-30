@@ -57,3 +57,6 @@ All numbers here come from January to June 2025: 143,545 cases, 6,588 of them ba
 3. The guidance method received its hourly values and the larger trees as well. This makes the pass rule harder for the model. The gain on these dates is 5.6%.
 4. One more setting, with a random share of the facts at each split, changed the count by 3 or less and was not used.
 5. The pass rule did not change.
+
+## Added after the test was read
+The plan compared the first backup airport with the nearest one only. That is an easy method to beat. The same choice made with the chances of the Weather Service guidance was added after the test was read, and it is reported next to it.

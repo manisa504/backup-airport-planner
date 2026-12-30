@@ -57,23 +57,28 @@ def weather():
 
 def backups(d, airports: dict[str, Airport]):
     """For each bad arrival: the nearest backup and the one that the project puts first, and the weather there an hour later."""
-    chance = {(a, t, l): p for a, t, l, p in zip(d.airport, d.t, d.lead, d.model)}
+    chance = {(a, t, l): (p, g) for a, t, l, p, g in zip(d.airport, d.t, d.lead, d.model, d.guidance)}
     rows, none = [], 0
     for r in d[(d.bad == 1) & d.airport.isin(DESTINATIONS)].itertuples():
         options = [(m, b, chance[(b, r.t, r.lead)]) for m, b in near(r.airport) if (b, r.t, r.lead) in chance]
-        options = [(m, b, p, airports[b].outcome(r.t + r.lead + 60)) for m, b, p in options]
+        options = [(m, b, p[0], airports[b].outcome(r.t + r.lead + 60), p[1]) for m, b, p in options]
         options = [o for o in options if o[3] is not None]
         if not options:
             none += 1
             continue
         first = min(options)
         ours = next(o for o in options if o[1] == order([o[:3] for o in options])[0][1])
-        rows.append((r.date, len(options), first[0], 1 - first[3], ours[0], 1 - ours[3]))
-    x = pd.DataFrame(rows, columns=["date", "options", "near_miles", "near_good", "our_miles", "our_good"])
-    days, rng, gap = groups(x.date), np.random.default_rng(SEED), (x.our_good - x.near_good).to_numpy()
-    draws = [gap[np.concatenate([days[j] for j in rng.integers(0, len(days), len(days))])].mean() for _ in range(1000)]
+        lamp = next(o for o in options if o[1] == order([(o[0], o[1], o[4]) for o in options])[0][1])
+        rows.append((r.date, len(options), first[0], 1 - first[3], ours[0], 1 - ours[3], lamp[0], 1 - lamp[3]))
+    x = pd.DataFrame(rows, columns=["date", "options", "near_miles", "near_good", "our_miles", "our_good", "lamp_miles", "lamp_good"])
+    days = groups(x.date)
+
+    def between(gap):
+        rng = np.random.default_rng(SEED)
+        return interval([gap[np.concatenate([days[j] for j in rng.integers(0, len(days), len(days))])].mean() for _ in range(1000)])
+
     choice = x[x.options > 1]
-    return {"bad_arrivals": len(x), "without_any_option": none, "nearest_good": float(x.near_good.mean()), "ours_good": float(x.our_good.mean()), "difference_interval": interval(draws), "nearest_miles": float(x.near_miles.mean()),
+    return {"bad_arrivals": len(x), "without_any_option": none, "nearest_good": float(x.near_good.mean()), "ours_good": float(x.our_good.mean()), "difference_interval": between((x.our_good - x.near_good).to_numpy()), "guidance_good": float(x.lamp_good.mean()), "over_guidance_interval": between((x.our_good - x.lamp_good).to_numpy()), "guidance_miles": float(x.lamp_miles.mean()), "nearest_miles": float(x.near_miles.mean()),
             "our_miles": float(x.our_miles.mean()), "same_airport": float((x.near_miles == x.our_miles).mean()), "with_a_choice": {"arrivals": len(choice), "nearest_good": float(choice.near_good.mean()), "ours_good": float(choice.our_good.mean())}}
 
 
