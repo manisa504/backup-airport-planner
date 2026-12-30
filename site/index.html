@@ -23,7 +23,7 @@
   <div class="hero-text">
     <h1>The forecast for San Diego was good. By 9 pm, flights were landing in other cities.</h1>
     <p>On October 30, 2025, 17 of the 44 flights planned to arrive between 8 and 11 pm diverted. By rule, the forecast was good enough to leave without fuel for a backup airport. This project finds the flights that may need one anyway.</p>
-    <p class="actions"><a class="button" href="#evening-story">See the evening step by step</a><button class="button quiet" id="again" type="button">Play the evening again</button></p>
+    <p class="actions"><a class="button" href="#evening-story">See the evening step by step</a><a class="button quiet" href="#film">Watch the film</a><button class="button quiet" id="again" type="button">Play the evening again</button></p>
   </div>
   <p class="key"><span class="here"></span>reached San Diego <span class="away"></span>diverted. Dots are placed by planned arrival time, and the paths are drawn for illustration. This is a replay of public records and a research demo.</p>
 </header>
@@ -109,6 +109,14 @@
       <div><dt>A backup may be farther away.</dt><dd>The first choice was 159 nautical miles away on average, and the nearest airport 81. The extra distance needs more fuel.</dd></div>
       <div><dt>The app replays 30 saved days.</dt><dd>It needs no server. A visitor cannot open other days or a flight of today.</dd></div>
     </dl>
+  </div>
+</section>
+
+<section id="film" class="night">
+  <div class="wrap">
+    <h2>Watch the project in 85 seconds.</h2>
+    <video id="movie" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080"><source src="media/film.mp4" type="video/mp4"><track kind="captions" src="media/captions.vtt" srclang="en" label="English"></video>
+    <p class="small">The captions are part of the picture. The voice is a stock voice from ElevenLabs. Three short clips are made with AI and show no real airport or airline. The charts and screens show the real data and app.</p>
   </div>
 </section>
 

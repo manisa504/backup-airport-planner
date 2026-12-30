@@ -28,6 +28,8 @@ for (const [name, width, height] of [["computer", 1280, 850], ["phone", 390, 844
     await page.setViewportSize({ width, height }); await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("http://127.0.0.1:8797/");
     await expect(page.locator("html")).toHaveAttribute("data-ready", "yes");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const length = await page.locator("#movie").evaluate((v) => new Promise((ok, no) => { v.onloadedmetadata = () => ok(v.duration); v.onerror = no; v.preload = "metadata"; v.load(); }));
+    expect(Math.round(length)).toBe(85);
     await page.locator("#share").fill("1"); await expect(page.locator("#dots-text")).toContainText("about 65 met");
     await page.getByRole("tab", { name: "Failure" }).click();
     await expect(page.locator("#p-failure")).toBeVisible(); await expect(page.locator("#p-system")).toBeHidden();

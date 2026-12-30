@@ -10,15 +10,15 @@ export const seen = (data, t) => data.sight.reduce((v, [m, miles]) => (m <= t ? 
 export const milesText = (v) => (v >= 1 ? `${v % 1 ? v.toFixed(1) : v} mile${v === 1 ? "" : "s"}` : v >= 0.7 ? "3/4 mile" : v >= 0.4 ? "1/2 mile" : v >= 0.2 ? "1/4 mile" : "1/8 mile");
 
 /** The evening at minute t. A dot moves to the runway until its planned arrival. It turns away when the flight diverted. Fog follows the reports. */
-export function evening(ctx, data, w, h, t, { left = 0, top = 0 } = {}) {
+export function evening(ctx, data, w, h, t, { left = 0, top = 0, from = 1020 } = {}) {
   const s = Math.max(12, Math.min(18, w / 42)), L = left + s, W = w - 2 * s, head = s * 6, foot = s * 2.6, H = h - head - foot, ground = top + head + H, r = Math.max(3.5, Math.min(8, w / 92));
   const X = (ahead) => L + W * 0.1 + (ahead / 75) * W * 0.88, Y = (ahead) => ground - s * 0.5 - (ahead / 75) * H * 0.74;
   ctx.save(); ctx.textBaseline = "middle"; ctx.lineCap = "round";
   ctx.strokeStyle = NIGHT.grid; ctx.lineWidth = 1; ctx.setLineDash([3, 7]); ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(75), Y(75)); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle = NIGHT.soft; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(L, ground); ctx.lineTo(X(0) + s * 2, ground); ctx.stroke();
-  let away = 0, passed = 0;
+  let away = 0;
   data.flights.forEach(([m, city], i) => {
-    if (m <= t) { passed++; if (city) away++; }
+    if (city && m >= from && m <= t) away++;
     const ahead = m - t; if (ahead > 75 || ahead < -26) return;
     const off = (((i * 0.61803398875) % 1) - 0.5) * H * 0.16, turn = city ? ease((14 - ahead) / 34) : 0, a = Math.max(0, ahead);
     let x = X(a), y = Y(a) + off * clamp(a / 22);
@@ -35,7 +35,7 @@ export function evening(ctx, data, w, h, t, { left = 0, top = 0 } = {}) {
   const side = m.createLinearGradient(0, 0, w, 0); side.addColorStop(0, "transparent"); side.addColorStop(0.36, "#000"); side.addColorStop(0.68, "#000"); side.addColorStop(1, "transparent"); m.globalCompositeOperation = "destination-in"; m.fillStyle = side; m.fillRect(0, 0, w, h); ctx.drawImage(mist, left, top);
   const now = seen(data, t); ctx.textAlign = "left"; ctx.fillStyle = NIGHT.ink; ctx.font = `750 ${s * 2.5}px ${FONT}`; ctx.fillText(clock(t), L, top + s * 1.5);
   ctx.font = `600 ${s * 1.15}px ${FONT}`; ctx.fillStyle = now < 3 ? NIGHT.away : NIGHT.ink; ctx.fillText(`Last report: visibility ${now >= 10 ? "10 miles or more" : milesText(now)}`, L, top + s * 3.8);
-  ctx.fillStyle = NIGHT.soft; ctx.font = `500 ${s * 1.1}px ${FONT}`; ctx.fillText(`${away} flights diverted since 5 pm`, L, top + s * 5.5);
+  ctx.fillStyle = NIGHT.soft; ctx.font = `500 ${s * 1.1}px ${FONT}`; ctx.fillText(`${away} flights diverted since ${clock(from).replace(":00", "")}`, L, top + s * 5.5);
   ctx.fillText("San Diego", L, ground + s * 1.5); ctx.restore();
 }
 
@@ -50,7 +50,7 @@ export function chart(ctx, data, w, h, { now = 1410, promise = 1, answer = 1, le
   ctx.textAlign = "right"; ctx.font = `500 ${s}px ${FONT}`; ctx.fillStyle = DAY.soft; for (const v of [0, 3, 6, 10]) ctx.fillText(String(v), L - s * 0.5, Y(v));
   ctx.textAlign = "left"; ctx.fillText("Visibility in miles", left, top + s * 0.5);
   ctx.strokeStyle = DAY.limit; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(L, Y(3)); ctx.lineTo(L + W, Y(3)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = DAY.ink; ctx.font = `600 ${s}px ${FONT}`; ctx.fillText("Limit of the rule: 3 miles", L + s * 0.6, Y(3) + s * 0.95);
-  const pts = data.sight.filter(([m]) => m <= now); ctx.strokeStyle = DAY.line; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.beginPath(); ctx.save(); ctx.beginPath(); ctx.rect(L, top, W, h); ctx.clip();
+  const pts = data.sight.filter(([m]) => m <= now); ctx.strokeStyle = DAY.line; ctx.lineWidth = Math.max(2.6, s * 0.17); ctx.lineJoin = "round"; ctx.beginPath(); ctx.save(); ctx.beginPath(); ctx.rect(L, top, W, h); ctx.clip();
   ctx.beginPath(); pts.forEach(([m, v], k) => { if (k) ctx.lineTo(X(m), Y(v)); else ctx.moveTo(X(m), Y(v)); });
   const next = data.sight.find(([m]) => m > now), last = pts.at(-1); if (next && last) { const q = (now - last[0]) / (next[0] - last[0]); ctx.lineTo(X(now), Y(last[1] + (next[1] - last[1]) * q)); } ctx.stroke(); ctx.restore();
   ctx.strokeStyle = DAY.ink; ctx.lineWidth = 1; ctx.fillStyle = DAY.soft; ctx.font = `500 ${s}px ${FONT}`; ctx.textAlign = "left"; ctx.fillText("Flights by planned arrival", L, base + s * 1.3);

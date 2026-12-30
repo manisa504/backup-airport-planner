@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.500 --> 00:03.751
+On October 30, 2025, the 5 pm
+
+00:03.832 --> 00:05.887
+forecast for San Diego was good.
+
+00:06.491 --> 00:08.604
+By rule, a flight arriving before
+
+00:08.639 --> 00:11.738
+11 pm needed no backup airport.
+
+00:13.138 --> 00:15.611
+Each dot is one flight to San Diego.
+
+00:16.052 --> 00:18.037
+The fog came at about 8:30.
+
+00:18.421 --> 00:20.429
+Of 44 flights planned to arrive
+
+00:20.476 --> 00:23.866
+between 8 and 11 pm, 17 diverted.
+
+00:25.266 --> 00:27.855
+Fuel for a backup airport gives the crew a choice.
+
+00:28.238 --> 00:31.535
+It is also heavy, and most good forecasts come true.
+
+00:32.935 --> 00:35.176
+At 5 pm, this project gave a
+
+00:35.245 --> 00:37.463
+75 percent chance of bad weather.
+
+00:38.159 --> 00:41.155
+The Weather Service guidance also gave 75.
+
+00:41.851 --> 00:43.825
+The project suggested Ontario,
+
+00:43.906 --> 00:45.474
+where the weather stayed good.
+
+00:46.874 --> 00:48.244
+The project looks at flights
+
+00:48.302 --> 00:49.985
+that need no backup by rule.
+
+00:50.496 --> 00:53.701
+It puts the riskiest first and names a backup airport.
+
+00:54.142 --> 00:55.698
+The dispatcher decides.
+
+00:57.098 --> 01:00.546
+In a test on 15 later months, it found 7 percent
+
+01:00.627 --> 01:02.764
+more bad arrival times than the guidance.
+
+01:03.275 --> 01:06.061
+57 percent of its flags met good weather.
+
+01:07.461 --> 01:10.236
+One past day ran through Google Cloud three times.
+
+01:10.932 --> 01:13.963
+All 1,468 answers matched.
+
+01:14.404 --> 01:16.192
+With two broken sources, only
+
+01:16.261 --> 01:18.281
+two decisions gave no answer.
+
+01:19.681 --> 01:21.748
+Backup Airport Planner is a research
+
+01:21.794 --> 01:23.675
+demo, built by Manisha Shah.

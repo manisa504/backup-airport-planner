@@ -9,6 +9,8 @@ A flight can leave without fuel for a backup airport when the forecast at its de
 
 This is a research demo by Manisha Shah on public data. It must not be used to plan a flight. No airline, airport or agency endorses it.
 
+**[Watch the film, 85 seconds](site/media/film.mp4)**
+
 **Contents:** [Business problem](#the-business-problem) · [Engineering solution](#the-engineering-solution) · [The application](#the-application) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
 
 ## The business problem
@@ -195,10 +197,10 @@ For the page tests you need Node.js 24. Run `npm install` and then `npm test`. T
 | The three methods and the test | `src/backup_planner/model.py`, `evaluate.py` |
 | The choice of the backup airport | `src/backup_planner/backups.py` |
 | The programs on Google Cloud | `src/backup_planner/live.py`, `live_sources.py`, `live/` |
-| Story page and moving pictures | `site/`, `video/` |
+| Story page, film and moving pictures | `site/`, `video/` |
 
 ## Credits
-Flights: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Airport reports and forecasts: Iowa Environmental Mesonet and the Aviation Weather Center. Guidance: National Weather Service, LAMP. Airport positions: OurAirports.
+Flights: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Airport reports and forecasts: Iowa Environmental Mesonet and the Aviation Weather Center. Guidance: National Weather Service, LAMP. Airport positions: OurAirports. The film uses a stock voice from ElevenLabs. Its three short clips were made with Higgsfield and show no real airport or airline.
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

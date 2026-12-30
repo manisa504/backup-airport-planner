@@ -1,0 +1,10 @@
+[
+ {"id": "fog", "text": "On October 30, 2025, the 5 pm forecast for San Diego was good. By rule, a flight arriving before 11 pm needed no backup airport."},
+ {"id": "evening", "text": "Each dot is one flight to San Diego. The fog came at about 8:30. Of {{late}} flights planned to arrive between 8 and 11 pm, {{away}} diverted."},
+ {"id": "fuel", "text": "Fuel for a backup airport gives the crew a choice. It is also heavy, and most good forecasts come true."},
+ {"id": "chart", "text": "At 5 pm, this project gave a {{chance}} percent chance of bad weather. The Weather Service guidance also gave {{guidance}}. The project suggested Ontario, where the weather stayed good."},
+ {"id": "how", "text": "The project looks at flights that need no backup by rule. It puts the riskiest first and names a backup airport. The dispatcher decides."},
+ {"id": "score", "text": "In a test on 15 later months, it found {{more}} percent more bad arrival times than the guidance. {{wasted}} percent of its flags met good weather."},
+ {"id": "live", "text": "One past day ran through Google Cloud three times. All {{expected}} answers matched. With two broken sources, only two decisions gave no answer."},
+ {"id": "end", "text": "Backup Airport Planner is a research demo, built by Manisha Shah."}
+]
