@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Backup Airport Planner</title>
+<meta name="description" content="A research demo that finds the flights that may need fuel for a backup airport even though the forecast is good.">
+<meta name="theme-color" content="#0d1c24">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="night" id="hero">
+  <nav aria-label="Sections">
+    <a class="brand" href="#hero">Backup Airport Planner</a>
+    <span class="links"><a href="#problem">Problem</a><a href="#evening-story">Story</a><a href="#system">Solution</a><a href="#result">Results</a><a href="#live">Test</a><a href="#limits">Limits</a></span>
+  </nav>
+  <canvas id="evening" role="img" aria-label="Flights approach San Diego on the evening of October 30, 2025. Fog arrives at about 8:30 pm, and 17 of the 44 flights planned to arrive from 8 to 11 pm turn away to other airports."></canvas>
+  <div class="hero-text">
+    <h1>The forecast for San Diego was good until midnight. By 9 pm, flights were landing in other cities.</h1>
+    <p>On October 30, 2025, 17 of the 44 flights planned to arrive between 8 and 11 pm diverted. By rule, the forecast was good enough to leave without fuel for a backup airport. This project finds the flights that may need one anyway.</p>
+    <p class="actions"><a class="button" href="#evening-story">See the evening step by step</a><button class="button quiet" id="again" type="button">Play the evening again</button></p>
+  </div>
+  <p class="key"><span class="here"></span>reached San Diego <span class="away"></span>diverted. Dots are placed by planned arrival time, and the paths are drawn for illustration. This is a replay of public records and a research demo.</p>
+</header>
+
+<main id="main">
+<section id="problem">
+  <div class="wrap">
+    <h2>A good forecast lets a flight leave without fuel for a second airport.</h2>
+    <p class="intro">Before each flight, an airline dispatcher and the captain plan the fuel. When the forecast at the destination is good, the rule asks for no backup airport. Sometimes the forecast is wrong, and nobody can see which flights this will be.</p>
+    <div class="table" tabindex="0" role="region" aria-label="What the dispatcher has to weigh"><table>
+      <thead><tr><th scope="col">Question before departure</th><th scope="col">What depends on it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Does the rule ask for a backup airport?</th><td>It does not when reports or forecasts show a ceiling of at least 2,000 feet and visibility of at least 3 miles, from one hour before to one hour after the arrival.</td></tr>
+        <tr><th scope="row">Should this flight carry the fuel anyway?</th><td>With the fuel, the crew can wait longer or fly to a second airport. The fuel is heavy, so the flight burns more to carry it.</td></tr>
+        <tr><th scope="row">Which airport should be the backup?</th><td>The nearest one often has the same fog or the same storm.</td></tr>
+        <tr><th scope="row">Which flights deserve a closer look?</th><td>One dispatcher plans many flights, and most forecasts are right.</td></tr>
+      </tbody></table></div>
+    <div class="pair">
+      <div><h3>How often it happens</h3><p>From July 2025 to September 2026, the public records hold 4,720,595 flights to 30 large US airports for which the forecast was good enough. About 1 in 25 of them met weather below the limit. These flights diverted almost nine times as often as the others.</p></div>
+      <div><h3>What the rules say</h3><p>The weather limit comes from <a href="https://www.law.cornell.edu/cfr/text/14/121.619">14 CFR 121.619</a>. When a backup airport is required, <a href="https://www.law.cornell.edu/cfr/text/14/121.639">14 CFR 121.639</a> asks for the fuel to reach it. The limit is for planning. Many flights still land when the weather is below it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evening-story">
+  <div class="wrap">
+    <h2>One evening of fog in San Diego</h2>
+    <p class="intro">I chose this evening from the 30 replay days because the rule asked for no backup, the fog came fast and many flights diverted.</p>
+  </div>
+  <div class="wrap scrolly">
+    <div class="stage"><canvas id="chart" role="img" aria-label="Chart from 5 pm to 11:30 pm. The forecast shows visibility of 6 miles or more until midnight. The reports fall from 10 miles to one eighth of a mile at 9:13 pm and return to 10 miles at 10:44 pm. Orange dots mark the diverted flights."></canvas></div>
+    <div class="steps">
+      <div class="step on" data-step="0"><h3>At 5 pm, the forecast is good.</h3><p>The official forecast is 40 minutes old. It shows visibility of 6 miles or more until midnight, with light mist and a few low clouds from 8 pm. Low clouds that count for the rule are expected at midnight. A flight that arrives before 11 pm needs no backup airport.</p></div>
+      <div class="step" data-step="1"><h3>The project gives a 75% chance of bad weather.</h3><p>This is for arrivals from 8 to 10 pm. The hourly guidance of the National Weather Service gives 75% as well, so the warning was there for a dispatcher who opened it. The project puts Ontario first as the backup, 82 nautical miles away, with a chance below 1%.</p></div>
+      <div class="step" data-step="2"><h3>The fog arrives at about 8:30 pm.</h3><p>At 7:51 pm the airport reports 7 miles. At 8:28 it is 2 miles, and at 8:51 a quarter of a mile. The lowest report comes at 9:13 pm with one eighth of a mile. The low clouds came more than three hours before the forecast expected them.</p></div>
+      <div class="step" data-step="3"><h3>10 of 24 flights divert.</h3><p>These flights were planned to leave from 6 pm on and to arrive from 8 to 10 pm. The diverted ones landed in Los Angeles, Phoenix, Las Vegas, Ontario and Sacramento. The weather in Ontario stayed good. The records do not say how much fuel each flight carried.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>The project looks only at flights that the rule lets go without a backup.</h2>
+    <ol class="flow">
+      <li><h3>Apply the rule</h3><p>Code keeps an arrival time only when the newest forecast is good for the whole two hours.</p></li>
+      <li><h3>Collect the facts</h3><p>It reads the last airport reports, the official forecast, the hourly guidance and the six nearest airports.</p></li>
+      <li><h3>Estimate</h3><p>A tree model gives the chance that the weather falls below the limit.</p></li>
+      <li><h3>Put flights in order</h3><p>The dispatcher sees the flights with the highest chance first and decides.</p></li>
+      <li><h3>Suggest a backup</h3><p>It names the nearest airport whose own chance of bad weather is at most 5%.</p></li>
+    </ol>
+    <figure class="shots"><img src="media/app.webp" width="1200" height="800" alt="The app shows the flights of one day in order of their chance, with the backup airports." loading="lazy"><img class="phone" src="media/phone.webp" width="390" height="800" alt="The app on a phone shows San Diego with its chance, its backup airports and what happened." loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <h2>A cloud system collects the weather every hour and answers every three hours.</h2>
+    <p class="intro">A program on one computer learns from past weather and saves a trained model. In Google Cloud, two small programs start on a schedule. One keeps the public weather files. The other answers for arrivals that have not happened yet and saves each answer once.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Engineering problems and solutions"><table>
+      <thead><tr><th scope="col">Engineering problem</th><th scope="col">What was built</th><th scope="col">How it was checked</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A model trained on past data can see the future by mistake.</th><td>Every fact uses only reports and forecasts that were at least 10 minutes old at the decision time.</td><td>Tests change later reports and require that no fact moves.</td></tr>
+        <tr><th scope="row">The live sources differ from the archives that trained the model.</th><td>A new reader writes live reports and forecasts the same way as the archive.</td><td>3,331 of 3,332 reports and all 51 forecasts were equal.</td></tr>
+        <tr><th scope="row">A schedule can start the same decision twice.</th><td>BigQuery accepts the name of a save only once, so a second start adds nothing.</td><td>Eight of eight second starts added no answer.</td></tr>
+        <tr><th scope="row">A source can be missing or damaged.</th><td>The program gives no answer for this decision, saves the reason and continues with the next one.</td><td>One missing and one damaged source gave no answer, and the other six decisions were saved.</td></tr>
+        <tr><th scope="row">The nearest airport can have the same fog.</th><td>The backup is chosen by its own chance of bad weather and then by distance.</td><td>It stayed good 90.9% of the time, and the nearest airport 66.9%.</td></tr>
+      </tbody></table></div>
+    <h3 class="apart">The system in diagrams</h3>
+    <p>These diagrams show the system as it was created on Google Cloud on December 30, 2026 (UTC). The web app holds only saved days. Press a diagram to enlarge it.</p>
+    <div role="tablist" aria-label="Diagrams"><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="true">System</button><button type="button" role="tab" id="t-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button><button type="button" role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1">Sequence</button><button type="button" role="tab" id="t-states" aria-controls="p-states" aria-selected="false" tabindex="-1">Arrival times</button><button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data</button><button type="button" role="tab" id="t-failure" aria-controls="p-failure" aria-selected="false" tabindex="-1">Failure</button><button type="button" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Access</button><button type="button" role="tab" id="t-delivery" aria-controls="p-delivery" aria-selected="false" tabindex="-1">Delivery</button></div>
+    <div role="tabpanel" id="p-system" aria-labelledby="t-system"><button class="enlarge" type="button" aria-label="Enlarge the diagram: System"><img src="diagrams/system.webp" width="2926" height="1696" alt="The two schedules, the two jobs, the storage and the tables on Google Cloud." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-decisions" aria-labelledby="t-decisions" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Decisions"><img src="diagrams/decisions.webp" width="2726" height="1040" alt="Code, the model and the dispatcher each decide different things." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-sequence" aria-labelledby="t-sequence" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Sequence"><img src="diagrams/sequence.webp" width="2722" height="1710" alt="The order of the steps in one decision." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-states" aria-labelledby="t-states" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Arrival times"><img src="diagrams/states.webp" width="2722" height="880" alt="What can happen to one arrival time." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-data" aria-labelledby="t-data" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Data"><img src="diagrams/data.webp" width="2726" height="1144" alt="The path from the raw files to the web page." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-failure" aria-labelledby="t-failure" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Failure"><img src="diagrams/failure.webp" width="2722" height="1328" alt="Four problems, how each one is noticed and what happened." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-access" aria-labelledby="t-access" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Access"><img src="diagrams/access.webp" width="2722" height="934" alt="A table of who can use each part." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-delivery" aria-labelledby="t-delivery" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Delivery"><img src="diagrams/delivery.webp" width="2725" height="784" alt="The steps from the plan to publication." loading="lazy"></button></div>
+    <h3 class="apart">Choices and what they cost</h3>
+    <dl class="choices">
+      <div><dt>No answer is better than a weak answer.</dt><dd>When a source is missing, the system stays silent for that decision. In the replay with faults, 375 of 1,468 arrival times had no answer.</dd></div>
+      <div><dt>The model had to beat the Weather Service guidance.</dt><dd>Dispatchers can already read this guidance. The gain is smaller than against the forecast alone, and it shows what the project adds.</dd></div>
+      <div><dt>A backup may be farther away.</dt><dd>The first choice was 159 nautical miles away on average, and the nearest airport 81. The extra distance needs more fuel.</dd></div>
+      <div><dt>The app replays 30 saved days.</dt><dd>It needs no server. A visitor cannot open other days or a flight of today.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <h2>With extra fuel on 5 of every 100 flights, it finds half of the bad arrivals.</h2>
+    <p class="intro">Each dot is one of 100 flights that get the extra fuel. An orange dot met weather below the limit. Move the slider to choose how many flights get the fuel.</p>
+    <label class="slide" for="share"><span id="share-name">Extra fuel for 5 of every 100 flights</span><input id="share" type="range" min="1" max="10" step="1" value="5"></label>
+    <canvas id="dots" role="img" aria-label="Of 100 flights with the extra fuel, about 41 met weather below the limit."></canvas>
+    <p id="dots-text" aria-live="polite">Of 100 flights with the extra fuel, about 41 met weather below the limit, and 59 carried it for nothing. They include 50% of all flights that met such weather.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Results of the test"><table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Bad arrival times found with 5 flags for every 100</th><th scope="col">Score for the order (AUC), 1 is perfect</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">This project</th><td>7,992 of 16,803</td><td>0.923</td></tr>
+        <tr><th scope="row">Hourly guidance of the Weather Service</th><td>7,472</td><td>0.885</td></tr>
+        <tr><th scope="row">Official forecast only</th><td>5,406</td><td>0.841</td></tr>
+      </tbody></table></div>
+    <div class="pair">
+      <div><h3>How the test worked</h3><p>The model learned from January 2022 to June 2025. The test used 368,951 arrival times from July 2025 to September 2026. The pass rule asked for at least 5% more than the guidance, and it was written down first. The project found 7.0% more. In October 2026, which was kept apart, it found 7.5% more.</p></div>
+      <div><h3>Where it is not certain</h3><p>The flagged flights hold 1,434 real diversions, and the guidance would flag 1,288. This difference is not certain, because its 95% interval runs from 38 fewer to 312 more. The table counts arrival times, and the dots count flights.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <h2>I sent one past day through Google Cloud three times.</h2>
+    <p class="intro">The question was whether the cloud gives the same answers as the test computer, also when something goes wrong. The day was July 16, 2026, with eight decisions.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Checks on Google Cloud"><table>
+      <thead><tr><th scope="col">Replay</th><th scope="col">What happened</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The normal day</th><td>All 1,468 expected answers were there, and every chance matched the local one.</td></tr>
+        <tr><th scope="row">Every decision started twice</th><td>The second starts added nothing, and all answers matched.</td></tr>
+        <tr><th scope="row">One source missing and one damaged</th><td>Two decisions gave no answer and saved the reason. The other six were saved.</td></tr>
+        <tr><th scope="row">Speed</th><td>The longest replay decision took 12 seconds.</td></tr>
+        <tr><th scope="row">Three days of real arrivals</th><td>This test runs from December 30, 2026 to January 2, 2027. Its result is not here yet.</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="failures">
+  <div class="wrap">
+    <h2>What did not work</h2>
+    <ul class="plain">
+      <li><strong>The first model was not good enough.</strong> On the dates kept for choices it found only 3.6% more than the guidance, and the rule asks for 5%. It received more facts and larger trees. The guidance method received the same larger trees and its hourly values, and the rule stayed the same.</li>
+      <li><strong>Thunderstorms in Atlanta were missed.</strong> On August 20, 2025, the project gave an 8% to 9% chance for the evening arrivals. Heavy rain took the visibility to 2.5 miles, and 46 of 139 flights diverted.</li>
+      <li><strong>The first live reader did not match the archive.</strong> The archive rounds some temperatures and gives no speed for wind of variable direction. A comparison showed this before the live days, and the reader now does the same.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>What this project cannot tell you</h2>
+    <ul class="plain">
+      <li>It must not be used to plan a flight. The dispatcher and the captain decide.</li>
+      <li>Dispatchers already add backup airports by judgment. That record is not public, so the project cannot say how often it would change a decision.</li>
+      <li>Wind, closed runways, storms on the route, aircraft type and airline minimums are not part of the answer.</li>
+      <li>A diversion can have other reasons than ceiling and visibility, such as wind, storms or a medical problem.</li>
+      <li>The public record holds no fuel data. The project has measured no fuel, money or delay saved.</li>
+      <li>The records hold no cargo flights, private flights or foreign airlines. No airline uses this project.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="night">
+  <div class="wrap">
+    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Airport reports and forecasts: Iowa Environmental Mesonet. Guidance: National Weather Service, LAMP. Airport positions: OurAirports. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. No airline, airport or agency endorses this project.</p>
+  </div>
+</footer>
+<dialog id="large" aria-label="Enlarged diagram"><button id="close" type="button">Close</button><img src="diagrams/system.webp" alt=""></dialog>
+</body>
+</html>

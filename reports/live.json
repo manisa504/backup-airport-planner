@@ -55,5 +55,12 @@
    ],
    "seconds_longest": 12.0
   }
+ },
+ "reader": {
+  "compared_on": "2026-12-30",
+  "reports": 3332,
+  "equal_reports": 3331,
+  "forecasts": 51,
+  "equal_forecasts": 51
  }
 }

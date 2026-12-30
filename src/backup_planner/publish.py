@@ -61,7 +61,7 @@ def main():
                 continue
             row = {"a": r.airport, "k": int((r.t - first) // 180), "h": int(r.lead // 60), "p": round(r.model, 4), "n": len(g), "bad": int(r.bad), "dv": int(g.Diverted.sum())}
             if r.model >= low or r.bad:
-                row["seen"] = [number(r.ceiling_now), number(r.visibility_now, 1), number(r.forecast_ceiling), number(r.forecast_visibility, 1), number(r.lamp_ceiling), number(r.lamp_visibility), number(r.forecast_age), number(r.low_reports_3h)]
+                row["seen"] = [number(r.ceiling_now), number(r.visibility_now, 1), number(r.forecast_ceiling), number(r.forecast_visibility, 2), number(r.lamp_ceiling), number(r.lamp_visibility), number(r.forecast_age), number(r.low_reports_3h)]
                 options = order([(m, b, chance[(b, r.t, r.lead)]) for m, b in near(r.airport) if (b, r.t, r.lead) in chance])
                 row["backups"] = [[b, number(m), round(p, 4), after[b].outcome(r.t + r.lead + 60)] for m, b, p in options[:4]]
                 row["out"] = len(near(r.airport)) - len(options)  # neighbors whose own forecast is below the limit or missing
