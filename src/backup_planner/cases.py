@@ -32,9 +32,16 @@ def minutes(s):
     return ((pd.to_datetime(s, format="mixed") - START).dt.total_seconds() / 60).to_numpy()
 
 
+REPORT_COLUMNS = ["station", "valid", "tmpf", "dwpf", "drct", "sknt", "gust", "vsby", "alti", "p01i", "wxcodes"] + [f"sky{k}{i}" for k in "cl" for i in range(1, 5)]
+FORECAST_COLUMNS = ["station", "valid", "fx_valid", "fx_valid_end", "is_tempo", "sknt", "visibility", "skyc", "skyl", "ftype", "is_amendment", "product_id"]
+
+
 def read_reports(folder="data/metar"):
-    use = ["station", "valid", "tmpf", "dwpf", "drct", "sknt", "gust", "vsby", "alti", "p01i", "wxcodes"] + [f"sky{k}{i}" for k in "cl" for i in range(1, 5)]
-    d = pd.concat([pd.read_csv(f, usecols=use, low_memory=False) for f in sorted(Path(folder).glob("*.csv.gz"))], ignore_index=True)
+    return report_table(pd.concat([pd.read_csv(f, usecols=REPORT_COLUMNS, low_memory=False) for f in sorted(Path(folder).glob("*.csv.gz"))], ignore_index=True))
+
+
+def report_table(d):
+    """One row for each airport report, from the columns of the archive."""
     ceiling, cloud, sky = np.full(len(d), float(OPEN)), np.full(len(d), float(OPEN)), np.zeros(len(d), bool)
     for i in range(1, 5):
         cover, height = d[f"skyc{i}"].fillna("").astype(str).str.strip(), pd.to_numeric(d[f"skyl{i}"], errors="coerce").to_numpy(float)
@@ -58,8 +65,12 @@ def layers(cover, height):
 
 
 def read_forecasts(folder="data/taf"):
-    use = ["station", "valid", "fx_valid", "fx_valid_end", "is_tempo", "sknt", "visibility", "skyc", "skyl", "ftype", "is_amendment", "product_id"]
-    d = pd.concat([pd.read_csv(f, usecols=use, low_memory=False) for f in sorted(Path(folder).glob("*.csv.gz"))], ignore_index=True).drop_duplicates()
+    return forecast_table(pd.concat([pd.read_csv(f, usecols=FORECAST_COLUMNS, low_memory=False) for f in sorted(Path(folder).glob("*.csv.gz"))], ignore_index=True))
+
+
+def forecast_table(d):
+    """One row for each part of each forecast, from the columns of the archive."""
+    d = d.drop_duplicates()
     sky = d[["skyc", "skyl"]].drop_duplicates()
     sky[["ceiling", "cloud"]] = [layers(*r) for r in sky.itertuples(index=False)]
     d = d.merge(sky, on=["skyc", "skyl"], how="left")
@@ -71,7 +82,10 @@ def read_forecasts(folder="data/taf"):
 
 
 def read_guidance(folder="data/lamp"):
-    d = pd.concat([pd.read_parquet(f) for f in sorted(Path(folder).glob("*.parquet"))], ignore_index=True)
+    return guidance_table(pd.concat([pd.read_parquet(f) for f in sorted(Path(folder).glob("*.parquet"))], ignore_index=True))
+
+
+def guidance_table(d):
     out = pd.DataFrame({"airport": d.airport, "run": minutes(d.run), "valid": minutes(d.run.dt.floor("h")) + 60 * d.step})
     for new, old in zip(GUIDANCE, ("cig", "vis", "ccg", "cvs")):
         out[new] = pd.to_numeric(d[old], errors="coerce")
@@ -201,9 +215,12 @@ def build(network, first=1440, last=None):
     return d
 
 
-def load():
-    r, f, g = read_reports(), read_forecasts(), read_guidance()
+def network(r, f, g):
     return Network({a: Airport(r[r.airport == a], f[f.airport == a], g[g.airport == a]) for a in ALL})
+
+
+def load():
+    return network(read_reports(), read_forecasts(), read_guidance())
 
 
 if __name__ == "__main__":
