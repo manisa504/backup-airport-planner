@@ -62,5 +62,23 @@
   "equal_reports": 3331,
   "forecasts": 51,
   "equal_forecasts": 51
+ },
+ "live": {
+  "stopped_on": "2026-12-30",
+  "counted_decisions": 0,
+  "planned_decisions": 24,
+  "warm_up": [
+   {
+    "decision": "2026-12-30T00:00:00Z",
+    "status": "no answer",
+    "answers": 0
+   },
+   {
+    "decision": "2026-12-30T03:00:00Z",
+    "status": "saved",
+    "answers": 41
+   }
+  ],
+  "cloud_parts_left": 0
  }
 }

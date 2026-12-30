@@ -9,7 +9,7 @@ A flight can leave without fuel for a backup airport when the forecast at its de
 
 This is a research demo by Manisha Shah on public data. It must not be used to plan a flight. No airline, airport or agency endorses it.
 
-**[Watch the film, 85 seconds](site/media/film.mp4)**
+**[Read the story page](https://manisa504.github.io/backup-airport-planner/)** · **[Watch the film, 85 seconds](https://manisa504.github.io/backup-airport-planner/#film)**
 
 **Contents:** [Business problem](#the-business-problem) · [Engineering solution](#the-engineering-solution) · [The application](#the-application) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
 
@@ -105,7 +105,7 @@ The model learned from January 2022 to June 2025. The test covers July 2025 to S
 [reports/results.json](reports/results.json) holds every number, and a test compares this page with it. The plan and the attempts before the test are in [specs/evaluation.md](specs/evaluation.md).
 
 ## Architecture
-The [system diagram](#the-engineering-solution) is near the top of this page. The diagrams show the system as it was created on Google Cloud on 2026-12-30 (UTC). The web page holds only saved days. The source is [architecture/backup-airport-planner.drawio](architecture/backup-airport-planner.drawio).
+The [system diagram](#the-engineering-solution) is near the top of this page. The diagrams show the system as it was created on Google Cloud on 2026-12-30 (UTC). It was deleted on the same day after the replays. The web page holds only saved days. The source is [architecture/backup-airport-planner.drawio](architecture/backup-airport-planner.drawio).
 
 ### Who decides what
 ![Code applies the rule, the model gives chances, and the dispatcher and the captain decide about the fuel.](site/diagrams/decisions.webp)
@@ -139,7 +139,7 @@ July 16, 2026 went through Google Cloud three times, with eight decisions each t
 | Start every decision twice | The second starts added nothing, and all answers matched. |
 | Remove one source and damage another | Two decisions gave no answer and saved the reason. The other six were saved. |
 | Speed | The longest replay decision took 12 seconds. |
-| Three days of real arrivals | This test runs from December 30, 2026 to January 2, 2027. Its result is not here yet. |
+| Three days of real arrivals | I stopped this test on December 30, 2026, before its first counted decision, so there is no result. One scheduled decision during the warm-up saved 41 answers in less than 4 minutes. |
 
 ## Design decisions and what each one cost
 | Decision | Reason | What it cost |
@@ -157,21 +157,23 @@ July 16, 2026 went through Google Cloud three times, with eight decisions each t
 | Write the question and the pass rule | [specs/spec.md](specs/spec.md) and [specs/evaluation.md](specs/evaluation.md) |
 | Build and test locally | [tests/](tests) and [reports/results.json](reports/results.json) |
 | Replay a day on Google Cloud after the owner approved it | [live/create.sh](live/create.sh) and [reports/live.json](reports/live.json) |
-| Run three live days, then delete the cloud parts | Not finished. The plan is in [specs/live-test.md](specs/live-test.md) |
+| Run three live days | Stopped before the first counted decision. The plan and the stop are in [specs/live-test.md](specs/live-test.md) |
+| Delete the cloud parts | [live/delete.sh](live/delete.sh). A listing afterwards showed that nothing was left |
 | Tell the story | [site/](site) and [video/](video) |
 
 ## What did not work
 1. **The first model was not good enough.** On the dates kept for choices it found only 3.6% more than the guidance, and the rule asks for 5%. It received more facts and larger trees. The guidance method received the same larger trees and its hourly values, and the rule stayed the same.
 2. **Thunderstorms in Atlanta were missed.** On August 20, 2025, the project gave an 8% to 9% chance for the evening arrivals. Heavy rain took the visibility to 2.5 miles, and 46 of 139 flights diverted.
-3. **The first live reader did not match the archive.** The archive rounds some temperatures and gives no speed for wind of variable direction. A comparison showed this before the live days, and the reader now does the same.
+3. **The first live reader did not match the archive.** The archive rounds some temperatures and gives no speed for wind of variable direction. A comparison showed this before the first live start, and the reader now does the same.
 
 ## Known limits
-1. The limit is a limit for planning. Most flights still land when the weather is below it.
-2. Dispatchers already add backup airports by judgment. That record is not public, so the project cannot say how often it would change a decision.
-3. Wind, closed runways, storms on the route, aircraft type and airline minimums are not part of the answer.
-4. A diversion can have other reasons than ceiling and visibility.
-5. The public record holds no fuel data. The project has measured no fuel, money or delay saved.
-6. The records hold no cargo flights, private flights or foreign airlines. No airline uses this project.
+1. The system has not been tested on several days of real arrivals. Only the replays of one past day are complete.
+2. The limit is a limit for planning. Most flights still land when the weather is below it.
+3. Dispatchers already add backup airports by judgment. That record is not public, so the project cannot say how often it would change a decision.
+4. Wind, closed runways, storms on the route, aircraft type and airline minimums are not part of the answer.
+5. A diversion can have other reasons than ceiling and visibility.
+6. The public record holds no fuel data. The project has measured no fuel, money or delay saved.
+7. The records hold no cargo flights, private flights or foreign airlines. No airline uses this project.
 
 ## Run it
 The web page works with the saved replay days, and the story page needs no data.

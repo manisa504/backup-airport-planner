@@ -6,6 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Backup Airport Planner</title>
 <meta name="description" content="A research demo that finds the flights that may need fuel for a backup airport even though the forecast is good.">
+<meta property="og:title" content="Backup Airport Planner">
+<meta property="og:description" content="The forecast for San Diego was good. By 9 pm, flights were landing in other cities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manisa504.github.io/backup-airport-planner/">
+<meta property="og:image" content="https://manisa504.github.io/backup-airport-planner/media/poster.jpg">
 <meta name="theme-color" content="#0d1c24">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
@@ -92,7 +97,7 @@
         <tr><th scope="row">The nearest airport can have the same fog.</th><td>The backup is chosen by its own chance of bad weather and then by distance.</td><td>It stayed good 90.9% of the time, and the nearest airport 66.9%.</td></tr>
       </tbody></table></div>
     <h3 class="apart">The system in diagrams</h3>
-    <p>These diagrams show the system as it was created on Google Cloud on December 30, 2026 (UTC). The web app holds only saved days. Press a diagram to enlarge it.</p>
+    <p>These diagrams show the system as it was created on Google Cloud on December 30, 2026 (UTC). It was deleted on the same day after the replays. The web app holds only saved days. Press a diagram to enlarge it.</p>
     <div role="tablist" aria-label="Diagrams"><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="true">System</button><button type="button" role="tab" id="t-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button><button type="button" role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1">Sequence</button><button type="button" role="tab" id="t-states" aria-controls="p-states" aria-selected="false" tabindex="-1">Arrival times</button><button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data</button><button type="button" role="tab" id="t-failure" aria-controls="p-failure" aria-selected="false" tabindex="-1">Failure</button><button type="button" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Access</button><button type="button" role="tab" id="t-delivery" aria-controls="p-delivery" aria-selected="false" tabindex="-1">Delivery</button></div>
     <div role="tabpanel" id="p-system" aria-labelledby="t-system"><button class="enlarge" type="button" aria-label="Enlarge the diagram: System"><img src="diagrams/system.webp" width="2926" height="1696" alt="The two schedules, the two jobs, the storage and the tables on Google Cloud." loading="lazy"></button></div>
     <div role="tabpanel" id="p-decisions" aria-labelledby="t-decisions" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Decisions"><img src="diagrams/decisions.webp" width="2726" height="1040" alt="Code, the model and the dispatcher each decide different things." loading="lazy"></button></div>
@@ -152,7 +157,7 @@
         <tr><th scope="row">Every decision started twice</th><td>The second starts added nothing, and all answers matched.</td></tr>
         <tr><th scope="row">One source missing and one damaged</th><td>Two decisions gave no answer and saved the reason. The other six were saved.</td></tr>
         <tr><th scope="row">Speed</th><td>The longest replay decision took 12 seconds.</td></tr>
-        <tr><th scope="row">Three days of real arrivals</th><td>This test runs from December 30, 2026 to January 2, 2027. Its result is not here yet.</td></tr>
+        <tr><th scope="row">Three days of real arrivals</th><td>I stopped this test on December 30, 2026, before its first counted decision, so there is no result. One scheduled decision during the warm-up saved 41 answers in less than 4 minutes.</td></tr>
       </tbody></table></div>
   </div>
 </section>
@@ -163,7 +168,7 @@
     <ul class="plain">
       <li><strong>The first model was not good enough.</strong> On the dates kept for choices it found only 3.6% more than the guidance, and the rule asks for 5%. It received more facts and larger trees. The guidance method received the same larger trees and its hourly values, and the rule stayed the same.</li>
       <li><strong>Thunderstorms in Atlanta were missed.</strong> On August 20, 2025, the project gave an 8% to 9% chance for the evening arrivals. Heavy rain took the visibility to 2.5 miles, and 46 of 139 flights diverted.</li>
-      <li><strong>The first live reader did not match the archive.</strong> The archive rounds some temperatures and gives no speed for wind of variable direction. A comparison showed this before the live days, and the reader now does the same.</li>
+      <li><strong>The first live reader did not match the archive.</strong> The archive rounds some temperatures and gives no speed for wind of variable direction. A comparison showed this before the first live start, and the reader now does the same.</li>
     </ul>
   </div>
 </section>
@@ -173,6 +178,7 @@
     <h2>What this project cannot tell you</h2>
     <ul class="plain">
       <li>It must not be used to plan a flight. The dispatcher and the captain decide.</li>
+      <li>The system has not been tested on several days of real arrivals. Only the replays of one past day are complete.</li>
       <li>Dispatchers already add backup airports by judgment. That record is not public, so the project cannot say how often it would change a decision.</li>
       <li>Wind, closed runways, storms on the route, aircraft type and airline minimums are not part of the answer.</li>
       <li>A diversion can have other reasons than ceiling and visibility, such as wind, storms or a medical problem.</li>
@@ -185,7 +191,7 @@
 
 <footer class="night">
   <div class="wrap">
-    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Airport reports and forecasts: Iowa Environmental Mesonet. Guidance: National Weather Service, LAMP. Airport positions: OurAirports. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. No airline, airport or agency endorses this project.</p>
+    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Airport reports and forecasts: Iowa Environmental Mesonet. Guidance: National Weather Service, LAMP. Airport positions: OurAirports. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. <a href="https://github.com/manisa504/backup-airport-planner">The code and the reports are on GitHub.</a> No airline, airport or agency endorses this project.</p>
   </div>
 </footer>
 <dialog id="large" aria-label="Enlarged diagram"><button id="close" type="button">Close</button><img src="diagrams/system.webp" alt=""></dialog>

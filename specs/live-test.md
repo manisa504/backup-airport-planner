@@ -1,6 +1,6 @@
 # Plan for the Google Cloud test
 
-Nothing in this plan exists yet. It is written before the test, and the pass rules stay as they are here.
+This plan was written before the test, and the pass rules stayed as they are here. Part 1 passed. The owner stopped the test before the first counted decision of part 2, so parts 2 and 3 have no result. See the last section.
 
 ## The questions
 1. Does the system give the same answers in the cloud as on the test computer?
@@ -68,3 +68,9 @@ The monthly free amounts of Google cover all of this if the account has not used
 3. A decision needs a readable forecast file from the last 65 minutes. Without one, a newer forecast could exist and the system would not know it.
 4. With one damaged forecast file, later decisions still answer. Their chances can differ a little from the clean replay, because the forecast before the newest one is then an older one.
 5. The role that starts BigQuery work belongs to the whole project. It gives no access to other data.
+
+## How the test ended
+1. The owner stopped the test on December 30, 2026 at about 03:05 UTC. The first counted decision was planned for 15:00 UTC.
+2. Two live decisions ran during the warm-up. The one for 00:00 UTC gave no answer. The schedule started the one for 03:00 UTC, which saved 41 answers in less than 4 minutes. A usual winter decision has about 180 cases. The likely reason for the low number is that the collection had just begun and most current forecasts were older than it. This was not proven.
+3. `live/delete.sh` removed every part. The Cloud Scheduler API was switched off again. A listing afterwards was the same as the listing before the test.
+4. Part 1 stands. The project makes no claim about parts 2 and 3.

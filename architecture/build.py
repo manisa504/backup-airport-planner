@@ -184,7 +184,7 @@ def data():
 
 
 def failure():
-    p = Page("failure", "Failure", "four problems and what happens", "The first three problems were made on purpose in the cloud replays. The fourth was found in a check before the live days.", 1400, 700)
+    p = Page("failure", "Failure", "four problems and what happens", "The first three problems were made on purpose in the cloud replays. The fourth was found in a check before the first live start.", 1400, 700)
     rows = [("A decision is started twice", "BigQuery accepts the name of a save only once", "The second start adds no answers", "8 of 8 second starts added nothing, and no answer was repeated"),
             ("The guidance is missing", "The run for this decision time is not in the stored files", "The program gives no answer and saves the reason", "200 arrival times had no answer, and the next decision worked again"),
             ("A forecast file is damaged", "No readable forecast file is from the last 65 minutes", "The program gives no answer and saves the reason", "175 arrival times had no answer, and the next decision worked again"),
@@ -214,12 +214,12 @@ def access():
 
 
 def delivery():
-    p = Page("delivery", "Delivery", "from idea to a tested system", "Every finished step has a report or a test in the repository. A dashed step is not finished yet.", 1400, 420)
-    steps = [("Plan", "pass rule written before the test", 0), ("Local build", "facts, model, backups, page", 0), ("Test", "15 months, then one closed month", 0), ("Cloud replays", "one past day, three times", 0), ("Three live days", "24 decisions without help", 1), ("Clean up", "delete all parts and check", 1), ("Publish", "after the owner approves it", 1)]
+    p = Page("delivery", "Delivery", "from idea to a tested system", "Every finished step has a report or a test in the repository. A dashed step was not finished.", 1400, 420)
+    steps = [("Plan", "pass rule written before the test", 0), ("Local build", "facts, model, backups, page", 0), ("Test", "15 months, then one closed month", 0), ("Cloud replays", "one past day, three times", 0), ("Three live days", "stopped before the first counted decision", 1), ("Clean up", "every part deleted and checked", 0), ("Publish", "code and story page, after approval", 0)]
     for k, (a, b, later) in enumerate(steps):
         p.box(f"d{k}", 40 + k * 192, 130, f"<b>{a}</b><br>{b}", w=160, h=96, fill="plain" if later else "good", dashed=bool(later))
         if k:
-            p.edge(f"d{k - 1}", f"d{k}", out="r", into="l", dashed=bool(later))
+            p.edge(f"d{k - 1}", f"d{k}", out="r", into="l", dashed=bool(later or steps[k - 1][2]))
     p.box("back", 230, 300, "The first model missed the pass rule on the dates kept for choices. It got more facts, and the method it had to beat got the same improvements. The rule did not change.", w=580, h=64, fill="ask")
     p.edge("d1", "back", "tried again before the test", "b", (.141, 0))
     return p
