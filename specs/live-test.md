@@ -43,7 +43,7 @@ After the three days, the local program builds the same cases from the archives 
 **Pass:** at least 98% of the live cases also exist in the archive version, and for at least 98% of these the two chances differ by at most 0.02. Every larger difference is explained in the report.
 
 ## What the three days cannot show
-They give about 3,000 cases, and perhaps 150 of them will be bad. That is too few to say again how good the model is. The report gives the counts next to the locked test and draws no new conclusion about accuracy.
+At the rate of the locked test they give about 2,400 cases, and about 110 of them will be bad. That is too few to say again how good the model is. The report gives the counts next to the locked test and draws no new conclusion about accuracy.
 
 ## Cost
 Prices are from the Google Cloud price pages on December 29, 2026, for us-central1.
