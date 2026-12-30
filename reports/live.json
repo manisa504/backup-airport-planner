@@ -1,0 +1,59 @@
+{
+ "day": "2026-07-16",
+ "ran_on": "2026-12-30",
+ "replays": {
+  "clean": {
+   "expected": 1468,
+   "answers": 1477,
+   "missing": 0,
+   "repeated": 0,
+   "largest_difference": 2.168404344971009e-19,
+   "without_answer": {},
+   "extra": 9,
+   "starts": 8,
+   "status": {
+    "saved": 8
+   },
+   "reasons": [],
+   "seconds_longest": 12.0
+  },
+  "twice": {
+   "expected": 1468,
+   "answers": 1477,
+   "missing": 0,
+   "repeated": 0,
+   "largest_difference": 2.168404344971009e-19,
+   "without_answer": {},
+   "extra": 9,
+   "starts": 16,
+   "status": {
+    "saved": 8,
+    "already saved": 8
+   },
+   "reasons": [],
+   "seconds_longest": 11.0
+  },
+  "faults": {
+   "expected": 1468,
+   "answers": 1101,
+   "missing": 375,
+   "repeated": 0,
+   "largest_difference": 0.042636551836281844,
+   "without_answer": {
+    "2026-07-16T15:00:00Z": 200,
+    "2026-07-16T21:00:00Z": 175
+   },
+   "extra": 8,
+   "starts": 8,
+   "status": {
+    "saved": 6,
+    "no answer": 2
+   },
+   "reasons": [
+    "forecasts",
+    "guidance"
+   ],
+   "seconds_longest": 12.0
+  }
+ }
+}
