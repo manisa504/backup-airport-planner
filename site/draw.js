@@ -35,7 +35,7 @@ export function evening(ctx, data, w, h, t, { left = 0, top = 0, from = 1020 } =
   const side = m.createLinearGradient(0, 0, w, 0); side.addColorStop(0, "transparent"); side.addColorStop(0.36, "#000"); side.addColorStop(0.68, "#000"); side.addColorStop(1, "transparent"); m.globalCompositeOperation = "destination-in"; m.fillStyle = side; m.fillRect(0, 0, w, h); ctx.drawImage(mist, left, top);
   const now = seen(data, t); ctx.textAlign = "left"; ctx.fillStyle = NIGHT.ink; ctx.font = `750 ${s * 2.5}px ${FONT}`; ctx.fillText(clock(t), L, top + s * 1.5);
   ctx.font = `600 ${s * 1.15}px ${FONT}`; ctx.fillStyle = now < 3 ? NIGHT.away : NIGHT.ink; ctx.fillText(`Last report: visibility ${now >= 10 ? "10 miles or more" : milesText(now)}`, L, top + s * 3.8);
-  ctx.fillStyle = NIGHT.soft; ctx.font = `500 ${s * 1.1}px ${FONT}`; ctx.fillText(`${away} flights diverted since ${clock(from).replace(":00", "")}`, L, top + s * 5.5);
+  ctx.fillStyle = NIGHT.soft; ctx.font = `500 ${s * 1.1}px ${FONT}`; ctx.fillText(`${away} flight${away === 1 ? "" : "s"} diverted since ${clock(from).replace(":00", "")}`, L, top + s * 5.5);
   ctx.fillText("San Diego", L, ground + s * 1.5); ctx.restore();
 }
 
